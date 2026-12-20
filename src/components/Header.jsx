@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, CaretDown, List, X } from '@phosphor-icons/react'
 import styles from './Header.module.css'
 import { topNav, researchMenu, resourcesMenu } from '../data/navigation.js'
@@ -119,12 +119,12 @@ export default function Header() {
   const headerRef = useRef(null)
   const closeTimeoutRef = useRef(null)
 
-  const clearCloseTimeout = () => {
+  const clearCloseTimeout = useCallback(() => {
     if (closeTimeoutRef.current) {
       window.clearTimeout(closeTimeoutRef.current)
       closeTimeoutRef.current = null
     }
-  }
+  }, [])
 
   const openMenu = (id) => {
     clearCloseTimeout()
@@ -140,14 +140,14 @@ export default function Header() {
     }, 140)
   }
 
-  const closeAll = () => {
+  const closeAll = useCallback(() => {
     clearCloseTimeout()
     setMobileOpen(false)
     setMobileExpanded(null)
     setActiveMenu(null)
-  }
+  }, [clearCloseTimeout])
 
-  useEffect(() => () => clearCloseTimeout(), [])
+  useEffect(() => () => clearCloseTimeout(), [clearCloseTimeout])
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -174,7 +174,7 @@ export default function Header() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [closeAll])
 
   useEffect(() => {
     if (!activeMenu) return

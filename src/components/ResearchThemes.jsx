@@ -129,7 +129,7 @@ export default function ResearchThemes() {
           {filter && (
             <div className={styles.filterNote} role="status" aria-live="polite">
               <span>
-                Showing <strong>{totalMatches}</strong> {totalMatches === 1 ? 'result' : 'results'} for "<strong>{filter}</strong>"
+                Showing <strong>{totalMatches}</strong> {totalMatches === 1 ? 'result' : 'results'} for &quot;<strong>{filter}</strong>&quot;
               </span>
               <button type="button" className={styles.clearFilter} onClick={() => setFilter('')}>
                 Clear filter
@@ -139,7 +139,7 @@ export default function ResearchThemes() {
 
           {filteredThemes.length === 0 ? (
             <p className={styles.noResults}>
-              No research areas match "<strong>{filter}</strong>". Try a different search term, or clear the filter to see all areas.
+              No research areas match &quot;<strong>{filter}</strong>&quot;. Try a different search term, or clear the filter to see all areas.
             </p>
           ) : (
             filteredThemes.map((theme) => (
