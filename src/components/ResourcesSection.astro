@@ -1,0 +1,44 @@
+---
+import ArrowRight from '@phosphor-icons/core/regular/arrow-right.svg'
+import styles from './ResourcesSection.module.css'
+import { getCollection } from 'astro:content'
+const resources = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order)
+---
+
+<section id="resources" class={styles.section} aria-labelledby="resources-heading">
+  <div class={styles.inner}>
+    <div class={styles.headerRow}>
+      <div class={styles.headerCopy}>
+        <p class={styles.eyebrow}>Resources</p>
+        <h2 id="resources-heading" class={styles.title}>
+          Supporting the research ecosystem
+        </h2>
+        <p class={styles.description}>
+          Explore the projects, read our publications and find a way to contribute.
+        </p>
+      </div>
+    </div>
+
+    <div class={styles.grid}>
+      {resources.map(({ id, data: item }) => (
+        <a class={styles.card} href={item.href ?? `/resources/${id}/`}>
+          <div class={styles.cardTop}>
+            <div class={styles.iconWrap}>
+              <img src={item.icon} alt="" aria-hidden="true" class={styles.icon} loading="lazy" />
+            </div>
+            <span class={styles.cardIndex} aria-hidden="true">
+              <ArrowRight width={18} height={18} aria-hidden="true" />
+            </span>
+          </div>
+
+          <div class={styles.cardBody}>
+            <div class={styles.cardTitleRow}>
+              <h3 class={styles.cardTitle}>{item.title}</h3>
+            </div>
+            <p class={styles.cardDesc}>{item.description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

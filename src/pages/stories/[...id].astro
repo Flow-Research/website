@@ -1,0 +1,33 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content'
+import Detail from '@/layouts/Detail.astro'
+import Photo from '@/components/Photo.astro'
+
+export async function getStaticPaths() {
+  const stories = await getCollection('stories')
+  return stories
+    .filter((story) => story.body?.trim() && !story.data.href)
+    .map((story) => ({ params: { id: story.id }, props: { story } }))
+}
+
+interface Props {
+  story: CollectionEntry<'stories'>
+}
+const { story } = Astro.props
+const { Content } = await render(story)
+---
+
+<Detail
+  section="What's happening"
+  back="/#whats-happening"
+  title={story.data.title}
+  description={`${story.data.category} · ${story.data.date} · ${story.data.readingTime}`}
+  schema={{
+    '@type': 'Article',
+    headline: story.data.title,
+    author: { '@type': 'Organization', name: 'Flow Research' },
+  }}
+>
+  <Photo src={story.data.image} alt={story.data.alt} eager />
+  <Content />
+</Detail>

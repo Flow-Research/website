@@ -1,0 +1,214 @@
+---
+import CaretDownBold from '@phosphor-icons/core/bold/caret-down-bold.svg'
+import ArrowUpRightBold from '@phosphor-icons/core/bold/arrow-up-right-bold.svg'
+import List from '@phosphor-icons/core/regular/list.svg'
+import X from '@phosphor-icons/core/regular/x.svg'
+import styles from './Header.module.css'
+import logo from '@/images/logo.svg?url'
+import { topNav, navigation } from '@/data/navigation'
+
+const { researchMenu, resourcesMenu } = await navigation()
+const menus = [researchMenu, resourcesMenu]
+const onHome = Astro.url.pathname === '/'
+const destination = (href: string) => (!onHome && href.startsWith('#') ? '/' + href : href)
+const { featured } = resourcesMenu
+---
+
+<header class={styles.header} data-header>
+  <div class={styles.inner}>
+    <a class={styles.brand} href="/" aria-label="Flow Research home">
+      <img src={logo} alt="Flow Research" class={styles.brandLogo} />
+    </a>
+    <nav class={styles.desktopNav} aria-label="Primary navigation">
+      {topNav.map((item) =>
+        menus.some((menu) => menu.id === item.id) ? (
+          <div class={styles.navItem}>
+            <button
+              type="button"
+              data-menu-trigger={item.id}
+              class:list={[styles.navLink, styles.navButton]}
+              aria-expanded="false"
+              aria-controls={`mega-menu-${item.id}`}
+            >
+              <span>{item.label}</span>
+              <CaretDownBold width={14} height={14} class={styles.navCaret} aria-hidden="true" />
+            </button>
+          </div>
+        ) : (
+          <a class={styles.navLink} href={destination(item.href)}>
+            <span>{item.label}</span>
+            {item.id === 'learn' && (
+              <ArrowUpRightBold width={14} height={14} class={styles.navCaretArrow} aria-hidden="true" />
+            )}
+          </a>
+        ),
+      )}
+    </nav>
+    <div class={styles.actions}>
+      <a class={styles.signInBtn} href="/search/">
+        Search
+      </a>
+      <a class={styles.talkBtn} href="https://discord.gg/sFrGu22Rq">
+        Talk to our team
+      </a>
+    </div>
+    <button
+      type="button"
+      class={styles.mobileToggle}
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <List width={22} height={22} aria-hidden="true" />
+      <X width={22} height={22} aria-hidden="true" />
+    </button>
+  </div>
+
+  <div class={styles.megaShell} data-shell inert>
+    <div class={styles.megaBridge} aria-hidden="true"></div>
+    {menus.map((menu) => (
+      <div
+        id={`mega-menu-${menu.id}`}
+        class={styles.megaPanel}
+        role="region"
+        aria-label={menu.eyebrow + ' menu'}
+        data-mega-panel
+        hidden
+      >
+        <div class={styles.megaPanelInner}>
+          <div class:list={[styles.megaInner, 'items' in menu && styles.megaInnerResources]}>
+            <div class={styles.megaIntro}>
+              <p class={styles.megaEyebrow}>{menu.eyebrow}</p>
+              <h2 class={styles.megaTitle}>{menu.heading}</h2>
+              <a class={styles.megaCta} href={destination(menu.cta.href)}>
+                <span>{menu.cta.label}</span>
+                <ArrowUpRightBold width={15} height={15} aria-hidden="true" />
+              </a>
+            </div>
+            <div class={'groups' in menu ? styles.megaContent : styles.megaContentResources}>
+              {('groups' in menu ? menu.groups : [{ title: 'Explore', items: menu.items }]).map((group) => (
+                <div class={styles.megaGroup}>
+                  <p class={styles.megaGroupTitle}>{group.title}</p>
+                  <ul class:list={[styles.megaList, 'items' in menu && styles.megaListTwoCol]}>
+                    {group.items.map((item) => (
+                      <li>
+                        <a class={styles.megaLink} href={destination(item.href)}>
+                          <span class={styles.megaLinkIcon} aria-hidden="true">
+                            <img src={item.icon} alt="" />
+                          </span>
+                          <span class={styles.megaLinkText}>
+                            <span class={styles.megaLinkLabel}>{item.label}</span>
+                            {'description' in item && (
+                              <span class={styles.megaLinkDesc}>{item.description}</span>
+                            )}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              {'featured' in menu && (
+                <div class={styles.featuredPanel}>
+                  <p class={styles.featuredEyebrow}>{featured.eyebrow}</p>
+                  <a class={styles.featuredCard} href={destination(featured.href)}>
+                    <div class={styles.featuredIconWrap} aria-hidden="true">
+                      <img src={featured.icon} alt="" class={styles.featuredIcon} />
+                    </div>
+                    <div class={styles.featuredBody}>
+                      <span class={styles.featuredTitle}>
+                        {featured.title}
+                        <ArrowUpRightBold
+                          width={14}
+                          height={14}
+                          class={styles.megaExternal}
+                          aria-hidden="true"
+                        />
+                      </span>
+                      <span class={styles.featuredDesc}>{featured.description}</span>
+                      <span class={styles.featuredMeta}>Resource</span>
+                    </div>
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class={styles.mobilePanel} id="mobile-nav" hidden>
+    <ul class={styles.mobileNavList}>
+      {topNav.map((item) => {
+        const menu = menus.find((menu) => menu.id === item.id)
+        return (
+          <li class={styles.mobileNavItem}>
+            {menu ? (
+              <>
+                <button
+                  type="button"
+                  class={styles.mobileNavButton}
+                  aria-expanded="false"
+                  aria-controls={`mobile-menu-${item.id}`}
+                >
+                  <span>{item.label}</span>
+                  <CaretDownBold width={16} height={16} class={styles.mobileCaret} aria-hidden="true" />
+                </button>
+                <div class={styles.mobileSub} id={`mobile-menu-${item.id}`} hidden>
+                  {('groups' in menu ? menu.groups : [{ title: '', items: menu.items }]).map((group) => (
+                    <div class={styles.mobileSubGroup}>
+                      {group.title && <p class={styles.mobileSubTitle}>{group.title}</p>}
+                      <ul class={styles.mobileSubList}>
+                        {group.items.map((entry) => (
+                          <li>
+                            <a class={styles.mobileSubLink} href={destination(entry.href)}>
+                              <img src={entry.icon} alt="" class={styles.mobileSubIcon} />
+                              {'description' in entry ? (
+                                <span class={styles.mobileSubTextWrap}>
+                                  <span class={styles.mobileSubLabel}>{entry.label}</span>
+                                  <span class={styles.mobileSubDesc}>{entry.description}</span>
+                                </span>
+                              ) : (
+                                <span>{entry.label}</span>
+                              )}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  <a class={styles.mobileTopCta} href={destination(menu.cta.href)}>
+                    {menu.cta.label}
+                  </a>
+                </div>
+              </>
+            ) : (
+              <a class={styles.mobileNavLink} href={destination(item.href)}>
+                <span>{item.label}</span>
+                {item.id === 'learn' && (
+                  <ArrowUpRightBold
+                    width={16}
+                    height={16}
+                    class={styles.mobileExternalIcon}
+                    aria-hidden="true"
+                  />
+                )}
+              </a>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+    <div class={styles.mobileActions}>
+      <a class={styles.signInBtnMobile} href="/search/">
+        Search
+      </a>
+      <a class={styles.talkBtnMobile} href="https://discord.gg/sFrGu22Rq">
+        Talk to our team
+      </a>
+    </div>
+  </div>
+</header>
+
+<script src="../scripts/header.ts"></script>

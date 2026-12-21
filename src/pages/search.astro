@@ -1,0 +1,81 @@
+---
+import Detail from '@/layouts/Detail.astro'
+---
+
+<Detail
+  title="Search Flow Research"
+  description="Find research questions, projects and resources."
+  section="Flow Research"
+  noindex
+>
+  <form action="/search/" role="search">
+    <label for="query" class="visually-hidden">
+      Search the site
+    </label>
+    <input
+      id="query"
+      name="q"
+      type="search"
+      placeholder="Try Garden or local-first systems"
+      required
+      maxlength="150"
+    />
+    <button class="action">Search</button>
+  </form>
+  <p role="status" data-status></p>
+  <div data-results></div>
+  <noscript>
+    Search requires JavaScript. <a href="/#research-themes">Browse research areas</a>.
+  </noscript>
+</Detail>
+
+<script>
+  import { search } from '@/lib/search'
+  const input = document.querySelector<HTMLInputElement>('#query')!
+  const status = document.querySelector<HTMLElement>('[data-status]')!
+  const results = document.querySelector<HTMLElement>('[data-results]')!
+  const query = new URLSearchParams(location.search).get('q')?.trim().slice(0, 150)
+  if (query) {
+    input.value = query
+    status.textContent = 'Searching…'
+    search(query)
+      .then((items) => {
+        status.textContent = items.length
+          ? `Showing ${items.length} result${items.length === 1 ? '' : 's'}`
+          : 'No results. Try another term.'
+        for (const item of items) {
+          const link = document.createElement('a')
+          link.href = item.url
+          link.textContent = item.title
+          const summary = document.createElement('p')
+          summary.textContent = item.text
+          results.append(link, summary)
+        }
+      })
+      .catch(() => {
+        status.textContent = 'Search is unavailable. Please try again.'
+      })
+  }
+</script>
+<style>
+  form {
+    display: flex;
+    gap: 12px;
+    margin: 28px 0;
+  }
+  input {
+    flex: 1;
+    width: 100%;
+    border: 1px solid var(--color-text-muted);
+    border-radius: var(--radius-md);
+    padding: 12px;
+  }
+  button.action {
+    margin: 0;
+  }
+  [data-results] :global(a) {
+    display: block;
+    font-weight: 600;
+    margin-top: 24px;
+  }
+</style>

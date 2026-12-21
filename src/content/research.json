@@ -1,0 +1,100 @@
+[
+  {
+    "id": "applied-ai-sciences",
+    "navLabel": "AI Research",
+    "title": "AI Research",
+    "description": "How AI can be trained across many independent devices, remember and use tools over longer horizons, and model the world it acts in.",
+    "areas": [
+      {
+        "label": "Neural Computers",
+        "image": "photo-1591799264318-7e6ef8ddb7ea.jpg",
+        "alt": "Close-up of a computer processor chip on a circuit board",
+        "id": "neural-computers",
+        "icon": "/assets/icons/earth_AI_nav.svg",
+        "question": "How can an AI system remember what happened across a long task and retrieve the right context when it needs a tool?"
+      },
+      {
+        "label": "Decentralised Training",
+        "image": "photo-1558494949-ef010cbdcc31.jpg",
+        "alt": "Server racks with network cables in a data center",
+        "id": "decentralised-training",
+        "icon": "/assets/icons/health_AI_nav.svg",
+        "question": "How can independent devices train a shared model when bandwidth, computing power and availability vary?"
+      },
+      {
+        "label": "World Models",
+        "image": "photo-1451187580459-43490279c0fa.jpg",
+        "alt": "View of Earth from space with city lights and network connections",
+        "id": "world-models",
+        "icon": "/assets/icons/science_AI_nav.svg",
+        "question": "What must a model learn about its surroundings to predict the consequences of an action before taking it?"
+      }
+    ],
+    "order": 0
+  },
+  {
+    "id": "people-systems-quantum-ai",
+    "navLabel": "Systems & Protocols",
+    "title": "Systems & Protocols",
+    "description": "The infrastructure, incentives and protocols that let people and agents coordinate safely and share the value they create.",
+    "areas": [
+      {
+        "label": "Blockchain Engineering",
+        "image": "photo-1639762681485-074b7f938ba0.jpg",
+        "alt": "Abstract blockchain network visualization with glowing blocks",
+        "id": "blockchain-engineering",
+        "icon": "/assets/icons/human_computer_interaction_nav.svg",
+        "question": "How can independent participants agree on the order of events and verify a shared record?"
+      },
+      {
+        "label": "Local-first Systems",
+        "image": "photo-1551650975-87deedd944c3.jpg",
+        "alt": "Multiple personal devices on a desk representing local-first computing",
+        "id": "local-first-systems",
+        "icon": "/assets/icons/networking_nav.svg",
+        "question": "What should happen when two people edit the same document offline and their changes conflict?"
+      },
+      {
+        "label": "Security",
+        "image": "photo-1550751827-4bd374c3f58b.jpg",
+        "alt": "Cybersecurity-themed circuit board with glowing electronic components",
+        "id": "security",
+        "icon": "/assets/icons/quantum_AI_nav.svg",
+        "question": "How can a team give an agent the access it needs while keeping approvals visible and permissions limited?"
+      },
+      {
+        "label": "Protocol Engineering",
+        "image": "photo-1544197150-b99a580bb7a8.jpg",
+        "alt": "Network cables connected to infrastructure hardware",
+        "id": "protocol-engineering",
+        "icon": "/assets/icons/responsible_AI_nav.svg",
+        "question": "How should independent implementations agree on valid messages, state changes and error handling?"
+      },
+      {
+        "label": "DePINs",
+        "image": "photo-1532601224476-15c79f2f7a51.jpg",
+        "alt": "Wind turbines and renewable infrastructure in a field",
+        "id": "depins",
+        "icon": "/assets/icons/anti_abuse_nav.svg",
+        "question": "How can a decentralised physical infrastructure network verify that participants supplied the resources they promised?"
+      },
+      {
+        "label": "Crypto Economics",
+        "image": "photo-1611974789855-9c2a0a7236a3.jpg",
+        "alt": "Financial market charts displayed on trading screens",
+        "id": "crypto-economics",
+        "icon": "/assets/icons/software_engineering_nav.svg",
+        "question": "Which incentives reward useful contributions when participants can choose between different strategies?"
+      },
+      {
+        "label": "Economic Value and Sustainability",
+        "image": "photo-1473341304170-971dccb5ac1e.jpg",
+        "alt": "Green landscape with sustainable energy infrastructure",
+        "id": "economic-value-and-sustainability",
+        "icon": "/assets/icons/software_systems_nav.svg",
+        "question": "How do we measure the value created by a shared system against the ongoing cost of operating it?"
+      }
+    ],
+    "order": 1
+  }
+]

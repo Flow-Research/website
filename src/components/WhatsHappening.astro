@@ -1,0 +1,98 @@
+---
+import Photo from '@/components/Photo.astro'
+import ArrowLeft from '@phosphor-icons/core/regular/arrow-left.svg'
+import ArrowRight from '@phosphor-icons/core/regular/arrow-right.svg'
+import styles from './WhatsHappening.module.css'
+import { getCollection } from 'astro:content'
+
+const stories = (await getCollection('stories'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ id, data, body }) => ({
+    ...data,
+    href: data.href ?? (body?.trim() ? `/stories/${id}/` : undefined),
+  }))
+---
+
+<section id="whats-happening" data-reveal class={styles.section} aria-labelledby="whats-happening-heading">
+  <div class={styles.inner}>
+    <div class={styles.headerRow}>
+      <div class={styles.headerCopy}>
+        <h2 id="whats-happening-heading" class={styles.title}>
+          What&apos;s happening
+        </h2>
+        <p class={styles.description}>
+          Discover what we&apos;re researching, building, and exploring at the intersection of AI, society,
+          and the future of work.
+        </p>
+      </div>
+
+      <div class={styles.nav} aria-label="Carousel navigation">
+        <button type="button" class={styles.navButton} aria-label="Previous stories" data-prev disabled>
+          <ArrowLeft width={18} height={18} aria-hidden="true" />
+        </button>
+        <button type="button" class={styles.navButton} aria-label="Next stories" data-next>
+          <ArrowRight width={18} height={18} aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+
+    <div class={styles.carousel}>
+      <div class={styles.track} data-track role="region" tabindex="0" aria-label="What’s happening stories">
+        {stories.map((item) => (
+          <article data-carousel-item class={`${styles.card} ${item.featured ? styles.cardFeatured : ''}`}>
+            <a
+              class={styles.cardLink}
+              href={item.href}
+              aria-label={item.href ? `Read: ${item.title}` : undefined}
+            >
+              <div class={styles.media}>
+                <Photo class={styles.image} src={item.image} alt={item.alt} />
+              </div>
+
+              <div class={styles.cardBody}>
+                <p class={styles.meta}>
+                  <span class={styles.category}>{item.category}</span>
+                  {(item.date || item.readingTime) && (
+                    <span class={styles.metaDetail}>
+                      {[item.date, item.readingTime].filter(Boolean).join(' · ')}
+                    </span>
+                  )}
+                </p>
+                <h3 class={styles.cardTitle}>{item.title}</h3>
+                <span class={styles.cardCta} aria-hidden="true" hidden={!item.href}>
+                  <span class={styles.cardCtaText}>Read story</span>
+                  <ArrowRight width={18} height={18} aria-hidden="true" />
+                </span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.getElementById('whats-happening')!
+  const track = section.querySelector<HTMLElement>('[data-track]')!
+  const prev = section.querySelector<HTMLButtonElement>('[data-prev]')!
+  const next = section.querySelector<HTMLButtonElement>('[data-next]')!
+  function update() {
+    prev.disabled = track.scrollLeft <= 8
+    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 8
+  }
+  function step(direction: number) {
+    const card = track.querySelector('[data-carousel-item]')
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0
+    const distance = card ? card.getBoundingClientRect().width + gap : track.clientWidth
+    track.scrollBy({
+      left: direction * distance,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+  }
+  prev.addEventListener('click', () => step(-1))
+  next.addEventListener('click', () => step(1))
+  track.addEventListener('scroll', update, { passive: true })
+  new ResizeObserver(update).observe(track)
+  update()
+</script>

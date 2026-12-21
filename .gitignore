@@ -2,3 +2,9 @@ node_modules
 dist
 .DS_Store
 *.log
+.astro/
+test-results/
+playwright-report/
+.lighthouse/
+.env
+.env.*

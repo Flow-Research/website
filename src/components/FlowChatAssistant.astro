@@ -1,0 +1,156 @@
+---
+import Plus from '@phosphor-icons/core/regular/plus.svg'
+import X from '@phosphor-icons/core/regular/x.svg'
+import ArrowUpBold from '@phosphor-icons/core/bold/arrow-up-bold.svg'
+import PaperPlaneRightFill from '@phosphor-icons/core/fill/paper-plane-right-fill.svg'
+import ChatCircleDotsFill from '@phosphor-icons/core/fill/chat-circle-dots-fill.svg'
+import XBold from '@phosphor-icons/core/bold/x-bold.svg'
+import styles from './FlowChatAssistant.module.css'
+import logo from '@/images/logo.svg?url'
+import { FLOW_CHAT_CONFIG } from '@/data/flowChat'
+---
+
+<flow-chat class={styles.root}>
+  <section
+    id="flow-chat-panel"
+    hidden
+    class={styles.panel}
+    aria-label="Flow AI chat"
+    role="dialog"
+    aria-modal="false"
+  >
+    <header class={styles.header}>
+      <div class={styles.headerBrand}>
+        <div class={styles.headerText}>
+          <div class={styles.titleRow}>
+            <span class={styles.titleLogo} aria-hidden="true">
+              <img src={logo} alt="" class={styles.titleLogoImg} />
+            </span>
+            <h2 class={styles.title}>{FLOW_CHAT_CONFIG.name}</h2>
+            <span data-mode class={styles.modeBadge}>
+              {FLOW_CHAT_CONFIG.mode}
+            </span>
+          </div>
+          <p class={styles.status}>
+            <span class={styles.statusDot} aria-hidden="true" />
+            {FLOW_CHAT_CONFIG.status}
+          </p>
+        </div>
+      </div>
+      <div class={styles.headerActions}>
+        <button
+          type="button"
+          class={styles.iconButton}
+          data-reset
+          hidden
+          aria-label="Start a new conversation"
+        >
+          <Plus width={18} height={18} aria-hidden="true" />
+        </button>
+        <button data-close type="button" class={styles.iconButton} aria-label="Close chat">
+          <X width={18} height={18} aria-hidden="true" />
+        </button>
+      </div>
+    </header>
+    <div
+      class={styles.messages}
+      tabindex="0"
+      role="region"
+      aria-label="Conversation"
+      data-messages
+      aria-live="polite"
+    >
+      <div data-welcome class={styles.welcome}>
+        <p class={styles.welcomeEyebrow}>Flow Research</p>
+        <h3 class={styles.welcomeHeadline}>{FLOW_CHAT_CONFIG.welcomeHeadline}</h3>
+        <p class={styles.welcomeText}>{FLOW_CHAT_CONFIG.welcomeText}</p>
+        <div class={styles.prompts} aria-label="Suggested questions">
+          {FLOW_CHAT_CONFIG.starterPrompts.map((item) => (
+            <button data-prompt={item.prompt} type="button" class={styles.prompt}>
+              <span class={styles.promptLabel}>{item.label}</span>
+              <span class={styles.promptText}>{item.prompt}</span>
+              <ArrowUpBold width={14} height={14} class={styles.promptIcon} aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      </div>
+      <div data-history></div>
+      <div
+        class={`${styles.messageRow} ${styles.messageRowAssistant}`}
+        data-typing
+        hidden
+        aria-label="Flow AI is typing"
+      >
+        <div class={styles.avatar} aria-hidden="true">
+          F
+        </div>
+        <div class={`${styles.bubble} ${styles.bubbleAssistant} ${styles.typingBubble}`}>
+          <span class={styles.typingDot} />
+          <span class={styles.typingDot} />
+          <span class={styles.typingDot} />
+        </div>
+      </div>
+      <p class={styles.error} role="status" hidden></p>
+    </div>
+    <form class={styles.composer}>
+      <label class={styles.srOnly} for="flow-chat-input">
+        Ask Flow AI a question
+      </label>
+      <div class={styles.composerShell}>
+        <textarea
+          id="flow-chat-input"
+          class={styles.input}
+          rows={1}
+          maxlength="1000"
+          placeholder={FLOW_CHAT_CONFIG.placeholder}
+          aria-label="Message Flow AI"
+        />
+        <button type="submit" class={styles.sendButton} aria-label="Send message" disabled>
+          <PaperPlaneRightFill width={18} height={18} aria-hidden="true" />
+        </button>
+      </div>
+      <p class={styles.composerNote}>
+        Answers use site content and on-device AI when available. Check the linked sources.
+      </p>
+    </form>
+  </section>
+
+  <button
+    type="button"
+    class={styles.launcher}
+    data-launcher
+    aria-label="Open Flow AI chat"
+    aria-expanded="false"
+    aria-controls="flow-chat-panel"
+  >
+    <span class={styles.launcherIcon} aria-hidden="true">
+      <ChatCircleDotsFill width={26} height={26} class={styles.launcherChatIcon} aria-hidden="true" />
+      <XBold width={24} height={24} class={styles.launcherCloseIcon} aria-hidden="true" />
+    </span>
+    <span data-tooltip class={styles.launcherTooltip} aria-hidden="true">
+      Open Flow AI chat
+    </span>
+  </button>
+
+  {(['user', 'assistant'] as const).map((role) => (
+    <template data-role={role}>
+      <div
+        class:list={[styles.messageRow, role === 'user' ? styles.messageRowUser : styles.messageRowAssistant]}
+      >
+        {role === 'assistant' && (
+          <div class={styles.avatar} aria-hidden="true">
+            F
+          </div>
+        )}
+        <div class:list={[styles.bubble, role === 'user' ? styles.bubbleUser : styles.bubbleAssistant]}>
+          <div class={styles.bubbleText} data-text></div>
+          <span class={styles.messageMeta}>
+            {role === 'user' ? 'You' : FLOW_CHAT_CONFIG.name} · <time></time>
+          </span>
+        </div>
+      </div>
+    </template>
+  ))}
+</flow-chat>
+
+<script src="../scripts/chat.ts"></script>

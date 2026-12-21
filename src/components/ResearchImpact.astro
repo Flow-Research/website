@@ -1,0 +1,75 @@
+---
+import Photo from '@/components/Photo.astro'
+import DiscordLogoFill from '@phosphor-icons/core/fill/discord-logo-fill.svg'
+import ArrowRightBold from '@phosphor-icons/core/bold/arrow-right-bold.svg'
+import shared from './SimpleCardsSection.module.css'
+import styles from './ResearchImpact.module.css'
+import { joinUsCards } from '@/data/joinUs'
+---
+
+<section class={shared.section} aria-labelledby="impact-heading">
+  <div class={shared.inner}>
+    <div class={styles.layout}>
+      <div class={styles.copy}>
+        <p class={shared.eyebrow}>Join us</p>
+        <h2 id="impact-heading" class:list={[shared.title, styles.title]}>
+          The lab is open to
+          <br />
+          conversation, scrutiny, and
+          <br />
+          serious collaboration.
+        </h2>
+        <p class={shared.description}>
+          If a question, project or idea here resonates, there is a place to begin. You might write code,
+          investigate a problem, improve a design or help someone understand a difficult idea.
+        </p>
+      </div>
+
+      <div class={styles.bento} aria-label="Ways to get involved">
+        {joinUsCards.map((item) => (
+          <article
+            class:list={[
+              styles.tile,
+              item.featured && styles.tileFeatured,
+              item.wide && styles.tileWide,
+              item.tone === 'soft' && styles.tileSoft,
+            ]}
+          >
+            {item.cover && (
+              <div class={styles.tileCover}>
+                <Photo src={item.cover} alt={item.coverAlt || ''} class={styles.tileCoverImage} />
+                <span class={styles.tileCoverScrim} aria-hidden="true" />
+              </div>
+            )}
+
+            <div class={styles.tileContent}>
+              {item.number ? (
+                <span class={styles.tileNumber}>{item.number}</span>
+              ) : (
+                <span class={styles.tileEyebrow}>{item.eyebrow}</span>
+              )}
+
+              <h3 class={styles.tileTitle}>
+                {item.icon === 'discord' && (
+                  <DiscordLogoFill width={28} height={28} class={styles.tileTitleIcon} aria-hidden="true" />
+                )}
+                {item.title}
+              </h3>
+              <p class={styles.tileDesc}>{item.description}</p>
+
+              <a
+                class={styles.tileAction}
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+              >
+                {item.action}
+                <ArrowRightBold width={16} height={16} aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

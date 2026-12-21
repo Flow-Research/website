@@ -1,0 +1,45 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Hero from '@/components/Hero.astro'
+import ResearchIntroduction from '@/components/ResearchIntroduction.astro'
+import ResearchThemes from '@/components/ResearchThemes.astro'
+import ProjectsSection from '@/components/ProjectsSection.astro'
+import ResourcesSection from '@/components/ResourcesSection.astro'
+import WhatsHappening from '@/components/WhatsHappening.astro'
+import ResearchImpact from '@/components/ResearchImpact.astro'
+import TeamsBanner from '@/components/TeamsBanner.astro'
+import CommonQuestions from '@/components/CommonQuestions.astro'
+import ClosingCta from '@/components/ClosingCta.astro'
+---
+
+<Layout>
+  <Hero />
+  <ResearchIntroduction />
+  <ProjectsSection />
+  <ResearchThemes />
+  <ResourcesSection />
+  <WhatsHappening />
+  <ResearchImpact />
+  <TeamsBanner />
+  <CommonQuestions />
+  <ClosingCta />
+</Layout>
+
+<script>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          entry.target.removeAttribute('data-pending')
+          observer.unobserve(entry.target)
+        }
+      },
+      { threshold: 0.15 },
+    )
+    for (const section of document.querySelectorAll('[data-reveal]')) {
+      section.setAttribute('data-pending', '')
+      observer.observe(section)
+    }
+  }
+</script>

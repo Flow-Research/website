@@ -36,7 +36,7 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   margin: 0 0 16px;
 }
 
@@ -46,7 +46,7 @@
   line-height: 1.2;
   letter-spacing: -0.01em;
   font-weight: 400;
-  color: #202124;
+  color: var(--color-text);
   margin: 0 0 16px;
 }
 
@@ -63,18 +63,20 @@
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 500;
-  color: #1685B8;
+  color: var(--color-link);
   text-decoration: none;
   padding: 10px 0;
   white-space: nowrap;
   align-self: flex-start;
   border-bottom: 1px solid transparent;
-  transition: color var(--transition), border-color var(--transition);
+  transition:
+    color var(--transition),
+    border-color var(--transition);
 }
 
 .headerLink:hover {
-  color: #1685B8;
-  border-bottom-color: #1685B8;
+  color: var(--color-link);
+  border-bottom-color: var(--color-link);
 }
 
 .grid {
@@ -108,11 +110,11 @@
 }
 
 .card:hover .cardTitle {
-  color: #1685B8;
+  color: var(--color-link);
 }
 
 .card:focus-visible {
-  outline: 2px solid #1685B8;
+  outline: 2px solid var(--color-link);
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -171,14 +173,14 @@
   font-size: 18px;
   line-height: 1.4;
   font-weight: 500;
-  color: #202124;
+  color: var(--color-text);
   margin: 0 0 8px;
   transition: color var(--transition);
 }
 
 .externalIcon {
   flex-shrink: 0;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   margin-top: 3px;
 }
 
@@ -186,7 +188,7 @@
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.7;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   margin: 0;
 }
 
@@ -196,7 +198,7 @@
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 500;
-  color: #1685B8;
+  color: var(--color-link);
 }
 
 .card:hover .cardLinkLabel {
@@ -220,10 +222,20 @@
 }
 
 @media (max-width: 768px) {
-  .section { padding: 48px 0; }
-  .inner { width: min(100% - 40px, 1440px); }
-  .headerRow { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .headerLink { padding-top: 0; }
+  .section {
+    padding: 48px 0;
+  }
+  .inner {
+    width: min(100% - 40px, 1440px);
+  }
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .headerLink {
+    padding-top: 0;
+  }
 }
 
 @media (max-width: 600px) {
@@ -239,5 +251,7 @@
 }
 
 @media (max-width: 480px) {
-  .inner { width: min(100% - 32px, 1440px); }
+  .inner {
+    width: min(100% - 32px, 1440px);
+  }
 }
