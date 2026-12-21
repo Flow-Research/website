@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
@@ -41,13 +42,5 @@
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.0",
     "typescript-eslint": "^8.76.0"
-  },
-  "overrides": {
-    "svgo": {
-      "css-what": "8.1.0",
-      "css-select": {
-        "css-what": "8.1.0"
-      }
-    }
   }
 }

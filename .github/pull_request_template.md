@@ -18,10 +18,10 @@
 
 <!-- Check every command you actually ran. Unchecked boxes do not count. -->
 
-- [ ] `npm run lint`
-- [ ] `npm run type-check`
-- [ ] `npm run build`
-- [ ] `npm run pr:test`
+- [ ] `pnpm run lint`
+- [ ] `pnpm run type-check`
+- [ ] `pnpm run build`
+- [ ] `pnpm run pr:test`
 
 ## Verification
 

@@ -42,19 +42,20 @@ and provide the same evidence without them.
 
 ## Prove the outcome
 
-Use Node.js 24 and `npm ci` for a fresh checkout. Choose checks that exercise
+Use Node.js 24 and `pnpm install --frozen-lockfile` for a fresh checkout.
+The pinned pnpm version is in `package.json`. Choose checks that exercise
 the change. Read `package.json` and the relevant CI workflow for the full set.
 
-- For source changes, run `npm run format:check`, `npm run lint`, and
-  `npm run type-check`. The format check covers only `src/`.
-- For pages, content, and interactions, run `npm run build` before
-  `npm run check:links` and `npm run test:e2e`. Add or update coverage in
+- For source changes, run `pnpm run format:check`, `pnpm run lint`, and
+  `pnpm run type-check`. The format check covers only `src/`.
+- For pages, content, and interactions, run `pnpm run build` before
+  `pnpm run check:links` and `pnpm run test:e2e`. Add or update coverage in
   `tests/site.spec.ts` for changed user paths. Verify desktop and phone behavior.
   Check keyboard focus, zoom, and screen-reader navigation for interactive changes.
-- For performance changes, run `npm run lighthouse`. For deployment changes,
+- For performance changes, run `pnpm run lighthouse`. For deployment changes,
   inspect the built URLs, Pagefind index, feed, and sitemap. Verify affected
   headers and 404 status on the target host when available.
-- For PR contract changes, run `npm run pr:test` and exercise `npm run pr:validate`
+- For PR contract changes, run `pnpm run pr:test` and exercise `pnpm run pr:validate`
   with the event and file list described in `CONTRIBUTING.md`.
 
 Record what you tried, expected, and observed. A passing type check alone

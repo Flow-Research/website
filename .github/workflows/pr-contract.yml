@@ -27,13 +27,18 @@ jobs:
         with:
           fetch-depth: 0
 
+      - uses: pnpm/action-setup@v6
+
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Test PR contract
-        run: npm run pr:test
+        run: pnpm run pr:test
 
       - name: Collect changed files
         env:

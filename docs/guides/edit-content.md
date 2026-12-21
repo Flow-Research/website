@@ -42,10 +42,10 @@ Run these commands from the repository root. Start the preview after the
 automated checks finish.
 
 ```sh
-npm run build
-npm run check:links
-npm run test:e2e
-npm run preview
+pnpm run build
+pnpm run check:links
+pnpm run test:e2e
+pnpm run preview
 ```
 
 Open the preview address printed by Astro. Search for the edited title,

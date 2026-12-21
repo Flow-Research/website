@@ -1,7 +1,8 @@
 # Verification and deployment
 
-Use Node.js 24 to match CI. Run `npm run build` before checking links,
-running Playwright, or measuring Lighthouse scores. These checks read the
+Use Node.js 24 and the pinned pnpm version to match CI. Install with
+`pnpm install --frozen-lockfile`, and run `pnpm run build` before checking
+links, running Playwright, or measuring Lighthouse scores. These checks read the
 last build in `dist/`. Rebuild after each source change.
 
 ## What the browser tests cover
@@ -26,9 +27,9 @@ for browser installation and manual accessibility checks.
 
 | Check | Scope |
 | --- | --- |
-| `npm run format:check`, `npm run lint`, `npm run type-check` | Prettier checks `src/`. ESLint, Astro, and TypeScript check the configured source files. |
-| [Link checker](../../scripts/check-links.mjs) | `npm run check:links` checks built HTML links, assets, and fragments. Add `-- --external` for external HTTPS anchors. Check Markdown links separately. |
-| [Lighthouse](../../scripts/lighthouse.mjs) | `npm run lighthouse` checks the homepage. Minimum scores are 80 for performance, 95 for accessibility, and 90 for SEO. The report is `.lighthouse/home.html`. |
+| `pnpm run format:check`, `pnpm run lint`, `pnpm run type-check` | Prettier checks `src/`. ESLint, Astro, and TypeScript check the configured source files. |
+| [Link checker](../../scripts/check-links.mjs) | `pnpm run check:links` checks built HTML links, assets, and fragments. Add `-- --external` for external HTTPS anchors. Check Markdown links separately. |
+| [Lighthouse](../../scripts/lighthouse.mjs) | `pnpm run lighthouse` checks the homepage. Minimum scores are 80 for performance, 95 for accessibility, and 90 for SEO. The report is `.lighthouse/home.html`. |
 | [PR contract](../../.github/workflows/pr-contract.yml) | Runs validator tests and checks the PR description against the changed files. The [contract](../../CONTRIBUTING.md#pull-request-contract) describes evidence and screenshot requirements. |
 
 The contribution workflow targets `dev`. [Site CI](../../.github/workflows/ci.yml)

@@ -5,11 +5,12 @@ editing guides, and verification steps.
 
 ## Local setup
 
-Use Node.js 24 to match CI.
+Use Node.js 24 to match CI. The repository pins pnpm in `package.json`.
+If pnpm is not installed, enable it with `corepack enable`.
 
 ```bash
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
 Astro serves the homepage from `src/pages/index.astro`. The shared document,
@@ -56,20 +57,20 @@ in the collections and FAQ.
 ## Checks
 
 ```bash
-npm run format:check
-npm run lint
-npm run type-check
-npm run pr:test
-npm run build
-npm run check:links
-npm run test:e2e
-npm run lighthouse
+pnpm run format:check
+pnpm run lint
+pnpm run type-check
+pnpm run pr:test
+pnpm run build
+pnpm run check:links
+pnpm run test:e2e
+pnpm run lighthouse
 ```
 
-Use `npm run format` to apply Prettier. Playwright uses installed Chrome by
-default. For bundled Chromium, run `npx playwright install chromium` and
-`CHROME_CHANNEL=chromium npm run test:e2e`. Lighthouse uses Chrome and saves
-its report in `.lighthouse/home.html`. Run `npm run check:links -- --external`
+Use `pnpm run format` to apply Prettier. Playwright uses installed Chrome by
+default. For bundled Chromium, run `pnpm exec playwright install chromium` and
+`CHROME_CHANNEL=chromium pnpm run test:e2e`. Lighthouse uses Chrome and saves
+its report in `.lighthouse/home.html`. Run `pnpm run check:links -- --external`
 for the network checks that also run weekly.
 
 Check keyboard focus, zoom and screen-reader navigation manually when changing
@@ -80,14 +81,15 @@ subset of WCAG 2.2 AA.
 
 Set `SITE_URL` at build time if the canonical origin differs from
 `https://flowresearch.tech`. Publish the complete `dist/` directory after
-`npm run build`, including `pagefind/`, `rss.xml` and `sitemap-index.xml`.
+`pnpm run build`, including `pagefind/`, `rss.xml` and `sitemap-index.xml`.
 The host should serve `404.html` with a 404 status. Astro embeds a content
 security policy in each page. Hosts that support `_headers` apply additional
 response headers. For other hosts, configure the rules in `public/_headers`
 in the hosting platform and verify the deployed headers.
 
-The dependency overrides pin the patched CSS parser under SVGO. Remove them
-once its dependency ranges accept the patched release and the audit passes.
+The dependency overrides in `pnpm-workspace.yaml` pin the patched CSS
+parser under SVGO. Remove them once its dependency ranges accept the patched
+release and the audit passes.
 
 ## Pull request contract
 
@@ -120,8 +122,8 @@ Draft PRs are skipped automatically. `dependabot[bot]` PRs are exempt, and a
 Validate locally against a saved event payload and changed-files list:
 
 ```bash
-npm run pr:validate -- --event event.json --changes changed-files.txt
-npm run pr:test
+pnpm run pr:validate -- --event event.json --changes changed-files.txt
+pnpm run pr:test
 ```
 
 The PR contract checks the shape and evidence in the PR description. It does
