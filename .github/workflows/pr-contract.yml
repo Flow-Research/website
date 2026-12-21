@@ -1,0 +1,45 @@
+name: PR contract
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
+      - ready_for_review
+      - labeled
+      - unlabeled
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-contract-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-contract:
+    name: PR contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Test PR contract
+        run: npm run pr:test
+
+      - name: Collect changed files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git diff --name-status -M "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/changes.txt"
+
+      - name: Validate PR contract
+        run: node scripts/pr-contract/validate.mjs --event "$GITHUB_EVENT_PATH" --changes "$RUNNER_TEMP/changes.txt"
