@@ -1,0 +1,42 @@
+---
+import Photo from '@/components/Photo.astro'
+import styles from './TeamsBanner.module.css'
+
+const PORTRAITS = [
+  'photo-1500648767791-00dcc994a43e.jpg',
+  'photo-1534528741775-53994a69daeb.jpg',
+  'photo-1506794778202-cad84cf45f1d.jpg',
+  'photo-1531123897727-8f129e1688ce.jpg',
+  'photo-1527980965255-d3b416303d12.jpg',
+]
+---
+
+<section class={styles.banner} aria-labelledby="teams-banner-heading">
+  <div class={styles.inner}>
+    <div class={styles.content}>
+      <p class={styles.eyebrow}>Teams</p>
+      <h2 id="teams-banner-heading" class={styles.title}>
+        Meet the project teams
+      </h2>
+      <p class={styles.text}>
+        Meet the people building Garden and Workstream, and find a team to collaborate with.
+      </p>
+      <a href="/people/" class={styles.cta}>
+        See our teams
+      </a>
+    </div>
+    <div class={styles.media} aria-hidden="true">
+      <div class={styles.marquee}>
+        {[false, true].map((duplicate) => (
+          <div class={styles.track} aria-hidden={duplicate || undefined}>
+            {PORTRAITS.map((portrait) => (
+              <div class={styles.tile}>
+                <Photo small sizes="220px" class={styles.image} src={portrait} alt="" />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

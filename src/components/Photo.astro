@@ -1,0 +1,27 @@
+---
+import { Picture } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+interface Props {
+  src: string
+  alt: string
+  class?: string
+  sizes?: string
+  small?: boolean
+  eager?: boolean
+}
+const { src, alt, sizes = '(max-width: 768px) 100vw, 50vw', small, eager } = Astro.props
+const photos = import.meta.glob<ImageMetadata>('../images/photos/*.jpg', { import: 'default', eager: true })
+const image = photos['../images/photos/' + src]
+if (!image) throw new Error('Unknown local photo: ' + src)
+---
+
+<Picture
+  src={image}
+  alt={alt}
+  class={Astro.props.class}
+  formats={['avif']}
+  fallbackFormat="webp"
+  widths={small ? [240, 480] : [480, 960, 1280]}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+/>

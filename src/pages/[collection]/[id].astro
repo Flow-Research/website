@@ -1,0 +1,70 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content'
+import Detail from '@/layouts/Detail.astro'
+
+export async function getStaticPaths() {
+  const entries = [
+    ...(await getCollection('people')),
+    ...(await getCollection('events')),
+    ...(await getCollection('publications')),
+    ...(await getCollection('resources')),
+  ]
+  return entries
+    .filter((e) => e.collection !== 'resources' || !e.data.href)
+    .map((entry) => ({ params: { collection: entry.collection, id: entry.id }, props: { entry } }))
+}
+interface Props {
+  entry: CollectionEntry<'people' | 'events' | 'publications' | 'resources'>
+}
+const { entry } = Astro.props
+const { title, description } = entry.data
+const { Content } = await render(entry)
+const schema =
+  entry.collection === 'people'
+    ? { '@type': 'Person', name: title, jobTitle: entry.data.role }
+    : entry.collection === 'publications'
+      ? {
+          '@type': 'ScholarlyArticle',
+          headline: title,
+          author: entry.data.authors.map((name) => ({ '@type': 'Person', name })),
+          datePublished: entry.data.date,
+        }
+      : entry.collection === 'events'
+        ? { '@type': 'Event', name: title, startDate: entry.data.date, location: entry.data.location }
+        : undefined
+---
+
+<Detail
+  section={
+    entry.collection === 'resources'
+      ? 'Resources'
+      : entry.collection[0].toUpperCase() + entry.collection.slice(1)
+  }
+  back={entry.collection === 'resources' ? '/#resources' : '/' + entry.collection + '/'}
+  {title}
+  {description}
+  {schema}
+>
+  {entry.collection === 'people' && <p>{entry.data.role}</p>}
+  {entry.collection === 'publications' && (
+    <p>
+      {entry.data.authors.join(', ')} · {entry.data.date.toISOString().slice(0, 10)}
+    </p>
+  )}
+  {entry.collection === 'events' && (
+    <p>
+      {entry.data.location} · {entry.data.date.toUTCString()}
+    </p>
+  )}
+  <Content />
+  {entry.collection === 'publications' && entry.data.url && (
+    <a class="action" href={entry.data.url}>
+      Read publication ↗
+    </a>
+  )}
+  {entry.collection === 'events' && entry.data.registration && (
+    <a class="action" href={entry.data.registration}>
+      Register ↗
+    </a>
+  )}
+</Detail>

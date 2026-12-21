@@ -1,0 +1,33 @@
+---
+import Plus from '@phosphor-icons/core/regular/plus.svg'
+import Minus from '@phosphor-icons/core/regular/minus.svg'
+import styles from './CommonQuestions.module.css'
+import { commonQuestions } from '@/data/commonQuestions'
+---
+
+<section class={styles.section} aria-labelledby="faq-heading">
+  <div class={styles.inner}>
+    <div class={styles.header}>
+      <h2 class={styles.eyebrow} id="faq-heading">
+        Common questions about Flow Research
+      </h2>
+    </div>
+
+    <div class={styles.list}>
+      {commonQuestions.map((item) => (
+        <details class={styles.item} name="faq">
+          <summary id={`faq-button-${item.id}`} class={styles.question}>
+            <h3 class={styles.questionText}>{item.question}</h3>
+            <span class={styles.icon} aria-hidden="true">
+              <Plus width={20} height={20} class={styles.iconPlus} aria-hidden="true" />
+              <Minus width={20} height={20} class={styles.iconMinus} aria-hidden="true" />
+            </span>
+          </summary>
+          <p id={`faq-panel-${item.id}`} class={styles.answer}>
+            {item.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

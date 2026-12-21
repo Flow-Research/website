@@ -35,3 +35,20 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - run: npm run format:check
+      - run: npm run pr:test
+      - run: npm run check:links
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          CHROME_CHANNEL: chromium
+      - run: npm run lighthouse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-checks
+          include-hidden-files: true
+          path: |
+            .lighthouse/home.html
+            test-results/

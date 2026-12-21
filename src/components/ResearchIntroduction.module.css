@@ -35,7 +35,7 @@
   line-height: 1.2;
   letter-spacing: -0.01em;
   font-weight: 500;
-  color: #202124;
+  color: var(--color-text);
   margin: 0;
   max-width: 420px;
 }
@@ -58,7 +58,7 @@
 
 .textBold {
   font-weight: 700;
-  color: #202124;
+  color: var(--color-text);
 }
 
 .cta {
@@ -66,7 +66,7 @@
   align-items: center;
   justify-content: center;
   padding: 0 20px;
-  background: #1685B8;
+  background: var(--color-link);
   color: #fff;
   border-radius: 999px;
   font-family: var(--font-body);
@@ -74,25 +74,30 @@
   font-weight: 500;
   line-height: 20px;
   text-decoration: none;
-  border: 1px solid #1685B8;
+  border: 1px solid var(--color-link);
   cursor: pointer;
   appearance: none;
-  transition: background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
   min-height: 38px;
 }
 
 .cta:hover {
-  background: #1685B8;
-  border-color: #1685B8;
-  box-shadow: 0 1px 2px rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+  background: var(--color-link);
+  border-color: var(--color-link);
+  box-shadow:
+    0 1px 2px rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
 }
 
 .cta:active {
-  background: #1685B8;
+  background: var(--color-link);
 }
 
 .cta:focus-visible {
-  outline: 2px solid #1685B8;
+  outline: 2px solid var(--color-link);
   outline-offset: 3px;
 }
 
@@ -153,16 +158,16 @@
   border: 0;
   cursor: pointer;
   text-align: left;
-  color: #202124;
+  color: var(--color-text);
 }
 
 .accordionTrigger:hover .accordionTitle {
-  color: #1685B8;
+  color: var(--color-link);
 }
 
 .accordionTrigger:hover .accordionIcon {
   border-color: #c9d8f5;
-  color: #1685B8;
+  color: var(--color-link);
   background: #f6f9fe;
 }
 
@@ -179,7 +184,7 @@
   font-size: 12px;
   line-height: 1.6;
   font-weight: 500;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   letter-spacing: 0.04em;
   padding-top: 3px;
 }
@@ -189,7 +194,7 @@
   font-size: 20px;
   line-height: 1.5;
   font-weight: 500;
-  color: #202124;
+  color: var(--color-text);
   transition: color var(--transition);
 }
 
@@ -202,24 +207,19 @@
   justify-content: center;
   border-radius: 999px;
   border: 1px solid #dadce0;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   background: #fff;
-  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
   margin-top: 1px;
 }
 
-.accordionPanel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 220ms ease;
-}
-
-.accordionPanelOpen {
-  grid-template-rows: 1fr;
-}
-
-.accordionPanelInner {
-  overflow: hidden;
+.accordionItem:not([open]) .accordionIcon svg:last-child,
+.accordionItem[open] .accordionIcon svg:first-child {
+  display: none;
 }
 
 .accordionBody {
@@ -228,7 +228,7 @@
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.75;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   max-width: 1040px;
 }
 

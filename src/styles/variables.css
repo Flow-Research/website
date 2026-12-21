@@ -9,13 +9,13 @@
   --color-text-muted: #70757a;
   --color-border: #dadce0;
   --color-border-light: #e8eaed;
-  --color-link: #1685B8;
-  --color-link-hover: #1685B8;
-  --color-focus: #1685B8;
+  --color-link: #08668e;
+  --color-link-hover: #074767;
+  --color-focus: #1685b8;
   --color-surface: #ffffff;
 
   /* Typography */
-  --font-display: 'Cabinet Grotesk', 'Inter', Arial, Helvetica, sans-serif;
+  --font-display: 'Manrope', 'Inter', Arial, Helvetica, sans-serif;
   --font-body: 'Inter', Arial, Helvetica, sans-serif;
 
   /* Layout */

@@ -1,0 +1,89 @@
+---
+import styles from './ProjectsSection.module.css'
+import { getCollection } from 'astro:content'
+import ProjectVisual from './ProjectVisual.astro'
+import Photo from './Photo.astro'
+const projects = (await getCollection('projects')).sort((a, b) => a.data.index.localeCompare(b.data.index))
+---
+
+<section class={styles.section} aria-labelledby="projects-heading" id="projects">
+  <div class={styles.inner}>
+    <div class={styles.header}>
+      <p class={styles.eyebrow}>Projects</p>
+      <div class={styles.headerRow}>
+        <h2 id="projects-heading" class={styles.heading}>
+          Projects are how we pressure-test the research
+        </h2>
+        <p class={styles.lead}>
+          We build tools around the problems that surface in real work: keeping context,
+          <br class={styles.lineBreak} />
+          connecting the right information, reviewing results and recognising contribution.
+          <br class={styles.lineBreak} />
+          Garden and Workstream are at the centre of that effort.
+        </p>
+      </div>
+    </div>
+
+    <div class={styles.grid}>
+      {projects.map(({ id, data: project }) => (
+        <article class={styles.card}>
+          {['garden', 'workstream'].includes(id) && (
+            <div class={styles.media}>
+              <ProjectVisual id={id} />
+            </div>
+          )}
+          <div class={styles.body}>
+            <div class={styles.meta}>
+              <span class={styles.index}>{project.index}</span>
+              {project.label ? (
+                <>
+                  <span class={styles.metaDivider} aria-hidden="true" />
+                  <span class={styles.label}>{project.label}</span>
+                </>
+              ) : null}
+            </div>
+            <h3 class={styles.name}>{project.name}</h3>
+            <p class={styles.description}>{project.description}</p>
+            <div class={styles.cardActions}>
+              <a
+                class:list={[styles.cardActionButton, styles.cardActionPrimary]}
+                href={`/projects/${id}/`}
+                aria-label={`Explore ${project.name}`}
+              >
+                Explore
+              </a>
+              <a
+                class:list={[styles.cardActionButton, styles.cardActionSecondary]}
+                href={project.openSourceUrl}
+                aria-label={`View open source for ${project.name}`}
+              >
+                View Open Source
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <article class={styles.conferenceHero} data-reveal aria-labelledby="conference-title">
+      <Photo
+        class={styles.conferenceHeroMedia}
+        src="photo-1540575467063-178a50c2df87.jpg"
+        alt=""
+        sizes="100vw"
+      />
+      <div class={styles.conferenceHeroOverlay} aria-hidden="true" />
+      <div class={styles.conferenceHeroContent}>
+        <h3 id="conference-title" class={styles.conferenceHeroTitle}>
+          Advancing the future of AI through African innovation.
+        </h3>
+        <a href="/events/" class={styles.conferenceHeroButton}>
+          Explore events
+        </a>
+      </div>
+      <p class={styles.conferenceBrand} aria-label="Flow Research">
+        <span class={styles.conferenceBrandStrong}>Flow</span> Research
+      </p>
+    </article>
+  </div>
+</section>

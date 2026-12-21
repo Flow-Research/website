@@ -25,7 +25,7 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   margin: 0 0 20px;
 }
 
@@ -42,7 +42,7 @@
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
-  color: #1685B8;
+  color: var(--color-link);
   text-decoration: none;
   display: inline-flex;
   align-items: flex-start;
@@ -56,13 +56,13 @@
 }
 
 .themeNavLink:hover {
-  color: #1685B8;
+  color: var(--color-link);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.themeNavLinkActive {
-  color: #1685B8;
+.themeNavLink[aria-current='true'] {
+  color: var(--color-link);
   font-weight: 500;
 }
 
@@ -95,7 +95,7 @@
   line-height: 1.18;
   letter-spacing: -0.01em;
   font-weight: 500;
-  color: #202124;
+  color: var(--color-text);
   margin: 0 0 16px;
 }
 
@@ -114,7 +114,7 @@
   gap: 32px 24px;
 }
 
-.cardsGridThree {
+.cardsGrid:where([data-three]) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -124,7 +124,6 @@
   text-decoration: none;
   color: inherit;
   min-width: 0;
-  group: card;
 }
 
 .cardMedia {
@@ -154,13 +153,13 @@
   font-size: 20px;
   line-height: 1.35;
   font-weight: 400;
-  color: #202124;
+  color: var(--color-text);
   margin: 0 0 10px;
   letter-spacing: -0.005em;
 }
 
 .card:hover .cardTitle {
-  color: #1685B8;
+  color: var(--color-link);
 }
 
 .cardCta {
@@ -168,7 +167,7 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: #202124;
+  color: var(--color-text);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -181,7 +180,7 @@
 }
 
 .card:hover .cardCta {
-  color: #1685B8;
+  color: var(--color-link);
 }
 
 .card:hover .cardCtaIcon {
@@ -189,7 +188,7 @@
 }
 
 .card:focus-visible {
-  outline: 2px solid #1685B8;
+  outline: 2px solid var(--color-link);
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -202,7 +201,7 @@
   border: 1px solid #e8eaed;
   border-radius: 8px;
   font-size: 14px;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -210,10 +209,12 @@
   flex-wrap: wrap;
 }
 
-.filterNote strong { color: #202124; }
+.filterNote strong {
+  color: var(--color-text);
+}
 
 .clearFilter {
-  color: #1685B8;
+  color: var(--color-link);
   font-weight: 500;
   background: none;
   border: none;
@@ -222,11 +223,13 @@
   font-size: 14px;
   font-family: var(--font-body);
 }
-.clearFilter:hover { text-decoration: underline; }
+.clearFilter:hover {
+  text-decoration: underline;
+}
 
 .noResults {
   padding: 24px 0 8px;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   font-size: 16px;
   line-height: 1.7;
 }
@@ -269,12 +272,25 @@
 }
 
 @media (max-width: 768px) {
-  .section { padding-top: 48px; }
-  .inner { width: min(100% - 40px, 1440px); }
-  .themeBlock { padding-bottom: 40px; margin-bottom: 40px; }
-  .themeBlock:last-child { padding-bottom: 48px; }
-  .cardsGrid { gap: 28px 20px; }
-  .cardTitle { font-size: 18px; }
+  .section {
+    padding-top: 48px;
+  }
+  .inner {
+    width: min(100% - 40px, 1440px);
+  }
+  .themeBlock {
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+  }
+  .themeBlock:last-child {
+    padding-bottom: 48px;
+  }
+  .cardsGrid {
+    gap: 28px 20px;
+  }
+  .cardTitle {
+    font-size: 18px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -288,5 +304,7 @@
 }
 
 @media (max-width: 480px) {
-  .inner { width: min(100% - 32px, 1440px); }
+  .inner {
+    width: min(100% - 32px, 1440px);
+  }
 }

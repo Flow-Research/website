@@ -1,0 +1,74 @@
+---
+import { Picture } from 'astro:assets'
+import garden from '@/images/garden.webp'
+interface Props {
+  id: string
+}
+const { id } = Astro.props
+---
+
+{id === 'garden' ? (
+  <Picture
+    src={garden}
+    formats={['avif']}
+    fallbackFormat="webp"
+    alt="Garden issue board with work grouped by status"
+    widths={[520, 1040, 1440]}
+    sizes="(max-width: 800px) 100vw, 50vw"
+  />
+) : id === 'workstream' ? (
+  <div
+    class="workflow"
+    role="img"
+    aria-label="Workstream progression from a task through submission and review to a contribution record"
+  >
+    <span>01 &nbsp; Claim task</span>
+    <span>02 &nbsp; Submit work</span>
+    <span>03 &nbsp; Check and review</span>
+    <span>04 &nbsp; Record contribution</span>
+  </div>
+) : null}
+<style>
+  picture {
+    display: grid;
+    height: 100%;
+    align-items: center;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .workflow {
+    display: grid;
+    place-content: center;
+    height: 100%;
+    background:
+      radial-gradient(at 15% 0%, #daf7ff, transparent 60%), linear-gradient(120deg, #e6edff, #e7e1ff);
+    font: 600 clamp(12px, 1.3vw, 18px) var(--font-body);
+  }
+  span {
+    position: relative;
+    padding: 0.7em 1.3em;
+    border: 1px solid #fff;
+    border-radius: 0.65em;
+    background: #ffffffdb;
+    box-shadow: 0 5px 18px #234a740f;
+  }
+  span + span {
+    margin-top: 1em;
+  }
+  span + span::before {
+    content: '';
+    position: absolute;
+    top: calc(-1em - 2px);
+    height: 1em;
+    border-left: 2px solid #5682a7;
+    left: 50%;
+  }
+  span:last-child {
+    background: #183854;
+    color: white;
+  }
+</style>

@@ -37,7 +37,7 @@
   line-height: 1.05;
   letter-spacing: -0.02em;
   font-weight: 500;
-  color: #202124;
+  color: var(--color-text);
   margin: 0 0 24px;
   text-wrap: balance;
 }
@@ -124,7 +124,7 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   text-decoration: none;
   font-family: var(--font-body);
   font-size: 14px;
@@ -132,7 +132,7 @@
 }
 
 .scrollDown:hover {
-  color: #202124;
+  color: var(--color-text);
 }
 
 .scrollDownText {
@@ -145,16 +145,17 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   animation: scrollBounce 1.8s ease-in-out infinite;
 }
 
 .scrollDown:hover .scrollDownIcon {
-  color: #202124;
+  color: var(--color-text);
 }
 
 @keyframes scrollBounce {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
     opacity: 0.55;
   }
@@ -198,30 +199,18 @@
   width: min(58vw, 760px);
   height: min(58vw, 760px);
   background:
-    radial-gradient(circle at 30% 30%, rgba(174, 216, 255, 0.95) 0%, rgba(174, 216, 255, 0.0) 62%),
-    radial-gradient(circle at 70% 65%, rgba(255, 210, 170, 0.85) 0%, rgba(255, 210, 170, 0.0) 58%),
-    radial-gradient(circle at 50% 50%, rgba(210, 190, 255, 0.65) 0%, rgba(210, 190, 255, 0.0) 68%);
+    radial-gradient(circle at 30% 30%, rgba(174, 216, 255, 0.95) 0%, rgba(174, 216, 255, 0) 62%),
+    radial-gradient(circle at 70% 65%, rgba(255, 210, 170, 0.85) 0%, rgba(255, 210, 170, 0) 58%),
+    radial-gradient(circle at 50% 50%, rgba(210, 190, 255, 0.65) 0%, rgba(210, 190, 255, 0) 68%);
 }
 
 .blobB {
   width: min(46vw, 620px);
   height: min(46vw, 620px);
   background:
-    radial-gradient(circle at 35% 35%, rgba(190, 240, 225, 0.9) 0%, rgba(190, 240, 225, 0.0) 60%),
-    radial-gradient(circle at 70% 60%, rgba(255, 190, 210, 0.72) 0%, rgba(255, 190, 210, 0.0) 58%),
-    radial-gradient(circle at 50% 50%, rgba(170, 205, 255, 0.6) 0%, rgba(170, 205, 255, 0.0) 70%);
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  mix-blend-mode: multiply;
+    radial-gradient(circle at 35% 35%, rgba(190, 240, 225, 0.9) 0%, rgba(190, 240, 225, 0) 60%),
+    radial-gradient(circle at 70% 60%, rgba(255, 190, 210, 0.72) 0%, rgba(255, 190, 210, 0) 58%),
+    radial-gradient(circle at 50% 50%, rgba(170, 205, 255, 0.6) 0%, rgba(170, 205, 255, 0) 70%);
 }
 
 /* Rotating word */

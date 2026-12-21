@@ -1,0 +1,37 @@
+---
+import Photo from '@/components/Photo.astro'
+import ArrowRightBold from '@phosphor-icons/core/bold/arrow-right-bold.svg'
+import styles from './ClosingCta.module.css'
+
+const CTA_IMAGE = 'photo-1531482615713-2afd69097998.jpg'
+---
+
+<section class={styles.section} aria-labelledby="closing-cta-heading">
+  <div class={styles.media} aria-hidden="true">
+    <Photo src={CTA_IMAGE} alt="" class={styles.image} />
+    <div class={styles.scrim} />
+  </div>
+
+  <div class={styles.overlay}>
+    <div class={styles.card}>
+      <p class={styles.eyebrow}>Flow Research</p>
+      <h2 id="closing-cta-heading" class={styles.title}>
+        Building the future of AI starts with what we do today.
+      </h2>
+      <p class={styles.description}>
+        Explore our research, engage with emerging ideas, and collaborate with us to shape a more responsible,
+        inclusive, and human-centred AI future.
+      </p>
+
+      <div class={styles.actions}>
+        <a class={styles.primaryCta} href="#projects">
+          <span>Explore Our Work</span>
+          <ArrowRightBold width={18} height={18} aria-hidden="true" />
+        </a>
+        <a class={styles.secondaryCta} href="/resources/contribute/">
+          Partner With Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

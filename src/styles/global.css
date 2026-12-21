@@ -51,15 +51,27 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
-p, h1, h2, h3, h4, h5, h6 {
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   margin: 0;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
 }
 
-ul, ol {
+ul,
+ol {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -87,6 +99,27 @@ button:focus {
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    details[name]::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      overflow: hidden;
+      transition:
+        height 280ms ease,
+        content-visibility 280ms allow-discrete;
+    }
+
+    details[name][open]::details-content {
+      height: auto;
+    }
+  }
 }
 
 /* Utility container */
@@ -174,4 +207,46 @@ button:focus {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+picture {
+  display: contents;
+}
+html {
+  scroll-padding-top: calc(var(--header-height) + 12px);
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-link);
+  color: white;
+  border-radius: var(--radius-pill);
+  margin-top: var(--space-6);
+  font: 600 1rem var(--font-body);
+}
+.action:hover {
+  background: var(--color-link-hover);
+}
+:focus-visible {
+  outline: 3px solid var(--color-focus) !important;
+  outline-offset: 3px;
 }

@@ -1,0 +1,112 @@
+---
+import GithubLogo from '@phosphor-icons/core/regular/github-logo.svg'
+import XLogo from '@phosphor-icons/core/regular/x-logo.svg'
+import DiscordLogo from '@phosphor-icons/core/regular/discord-logo.svg'
+import styles from './Footer.module.css'
+import logo from '@/images/logo.svg?url'
+
+const footerGroups = [
+  {
+    title: 'Company',
+    links: [
+      { label: 'About Us', href: '#be-part-heading' },
+      { label: 'RSS feed', href: '/rss.xml' },
+      { label: 'Research Focus', href: '#research-themes' },
+      { label: 'Teams', href: '/people/' },
+    ],
+  },
+  {
+    title: 'Research',
+    links: [
+      { label: 'AI Research', href: '#applied-ai-sciences' },
+      { label: 'Systems & Protocols', href: '#people-systems-quantum-ai' },
+      { label: 'Publications', href: '/publications/' },
+      { label: "What's happening", href: '#whats-happening' },
+    ],
+  },
+  {
+    title: 'Initiatives',
+    links: [
+      { label: 'Projects', href: '#projects' },
+      { label: 'Events', href: '/events/' },
+      { label: 'Fellowship', href: '/resources/fellowship/' },
+      { label: 'Collaborations', href: '#impact-heading' },
+    ],
+  },
+  {
+    title: 'Connect',
+    links: [
+      { label: 'Join the community', href: 'https://discord.gg/sFrGu22Rq' },
+      { label: 'Partner with us', href: '/resources/contribute/' },
+      { label: 'Work with us', href: '/resources/contribute/' },
+      { label: 'Resources', href: '#resources-heading' },
+    ],
+  },
+]
+
+const socials = [
+  { label: 'GitHub', href: 'https://github.com/Flow-Research', icon: GithubLogo },
+  { label: 'X', href: 'https://x.com/FlowResearch_', icon: XLogo },
+  { label: 'Discord', href: 'https://discord.gg/sFrGu22Rq', icon: DiscordLogo },
+]
+---
+
+<footer class={styles.footer} aria-label="Site footer">
+  <div class={styles.inner}>
+    <div class={styles.main}>
+      <div class={styles.brandBlock}>
+        <a class={styles.brand} href="#page-content" aria-label="Flow Research home">
+          <img src={logo} alt="Flow Research" class={styles.brandLogo} />
+        </a>
+        <p class={styles.tagline}>
+          Advancing AI research and innovation to shape a more inclusive, responsible, and human-centred
+          future.
+        </p>
+
+        <div class={styles.socials} aria-label="Social media">
+          {socials.map(({ label, href, icon: Icon }) => (
+            <a
+              class={styles.socialLink}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+            >
+              <Icon width={18} height={18} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <nav class={styles.nav} aria-label="Footer navigation">
+        {footerGroups.map((group) => (
+          <div class={styles.navGroup}>
+            <h3 class={styles.navTitle}>{group.title}</h3>
+            <ul class={styles.navList}>
+              {group.links.map((link) => (
+                <li>
+                  <a
+                    class={styles.navLink}
+                    href={
+                      link.href.startsWith('#') && Astro.url.pathname !== '/' ? '/' + link.href : link.href
+                    }
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+
+    <div class={styles.bottom}>
+      <p class={styles.copyright}>© 2026 Flow Research. All rights reserved.</p>
+    </div>
+  </div>
+
+  <div class={styles.wordmarkWrap} aria-hidden="true">
+    <p class={styles.wordmark}>Flow Research</p>
+  </div>
+</footer>
