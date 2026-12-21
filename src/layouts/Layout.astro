@@ -1,0 +1,73 @@
+---
+import '@/styles/global.css'
+import Header from '@/components/Header.astro'
+import Footer from '@/components/Footer.astro'
+import FlowChatAssistant from '@/components/FlowChatAssistant.astro'
+import ogImage from '@/images/photos/photo-1553877522-43269d4ea984.jpg'
+interface Props {
+  title?: string
+  description?: string
+  schema?: Record<string, unknown>
+  noindex?: boolean
+}
+const {
+  title = 'Flow Research – AI research and open-source systems',
+  description = 'Explore Flow Research, an African research lab building open-source tools for collaboration between people and AI agents.',
+  schema,
+  noindex = false,
+} = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const organization = {
+  '@type': 'Organization',
+  name: 'Flow Research',
+  url: Astro.site,
+  sameAs: ['https://github.com/Flow-Research'],
+}
+const metadata = {
+  '@context': 'https://schema.org',
+  url: canonical,
+  name: title,
+  description,
+  ...(schema ??
+    (Astro.url.pathname === '/' ? organization : { '@type': 'WebPage', publisher: organization })),
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Flow Research" href="/rss.xml" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:type" content={schema?.['@type'] === 'Article' ? 'article' : 'website'} />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(metadata).replaceAll('<', '\\u003c')}
+      />
+    )}
+  </head>
+  <body>
+    <div class="app">
+      <a class="skip-link" href="#page-content">
+        Skip to main content
+      </a>
+      <Header />
+      <main id="page-content" tabindex="-1" data-pagefind-body={!noindex || undefined}>
+        <slot />
+      </main>
+      <Footer />
+      <FlowChatAssistant />
+    </div>
+  </body>
+</html>

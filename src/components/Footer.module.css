@@ -69,7 +69,10 @@
   color: rgba(245, 245, 242, 0.82);
   text-decoration: none;
   background: transparent;
-  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease,
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
     transform 180ms ease;
 }
 
@@ -82,9 +85,8 @@
 
 .socialLink:focus-visible,
 .navLink:focus-visible,
-.legalLink:focus-visible,
 .brand:focus-visible {
-  outline: 2px solid #1685B8;
+  outline: 2px solid var(--color-link);
   outline-offset: 3px;
 }
 
@@ -119,8 +121,7 @@
   gap: 14px;
 }
 
-.navLink,
-.legalLink {
+.navLink {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -129,27 +130,13 @@
   line-height: 1.6;
   color: rgba(245, 245, 242, 0.66);
   text-decoration: none;
-  transition: color 180ms ease, transform 180ms ease;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
 }
 
 .navLink:hover {
-  color: #1685B8;
-}
-
-.legalLink:hover {
-  color: #ffffff;
-}
-
-.navLink:hover .externalIcon,
-.legalLink:hover .externalIcon {
-  transform: translate(1px, -1px);
-  color: #1685B8;
-}
-
-.externalIcon {
-  flex-shrink: 0;
-  color: rgba(245, 245, 242, 0.38);
-  transition: transform 180ms ease, color 180ms ease;
+  color: #83d5ff;
 }
 
 /* Bottom */
@@ -168,22 +155,7 @@
   font-family: var(--font-body);
   font-size: 13px;
   line-height: 1.7;
-  color: rgba(245, 245, 242, 0.48);
-}
-
-.legalList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px 28px;
-  flex-wrap: wrap;
-}
-
-.legalLink {
-  font-size: 13px;
-  color: rgba(245, 245, 242, 0.56);
+  color: rgba(245, 245, 242, 0.68);
 }
 
 @media (max-width: 1180px) {
@@ -255,9 +227,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .socialLink,
-  .navLink,
-  .legalLink,
-  .externalIcon {
+  .navLink {
     transition: none !important;
   }
 }
@@ -284,14 +254,7 @@
   text-align: center;
   max-width: 100%;
   transform: translateY(18%);
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #d9dee3 22%,
-    #aeb8c2 48%,
-    #f1f3f5 68%,
-    #aeb8c2 100%
-  );
+  background: linear-gradient(180deg, #ffffff 0%, #d9dee3 22%, #aeb8c2 48%, #f1f3f5 68%, #aeb8c2 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;

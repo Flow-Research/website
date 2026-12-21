@@ -1,0 +1,45 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content'
+import Detail from '@/layouts/Detail.astro'
+import ProjectVisual from '@/components/ProjectVisual.astro'
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }))
+}
+interface Props {
+  project: CollectionEntry<'projects'>
+}
+const { project } = Astro.props
+const { name, description, openSourceUrl } = project.data
+const { Content } = await render(project)
+---
+
+<Detail
+  section="Projects"
+  back="/#projects"
+  title={name}
+  {description}
+  schema={{ '@type': 'SoftwareSourceCode', name, codeRepository: openSourceUrl }}
+>
+  {['garden', 'workstream'].includes(project.id) && (
+    <div class="visual">
+      <ProjectVisual id={project.id} />
+    </div>
+  )}
+  <Content />
+  <a href={openSourceUrl} class="action">
+    View {name} on GitHub ↗
+  </a>
+</Detail>
+<style>
+  .visual {
+    aspect-ratio: 4/3;
+    background: var(--color-bg-alt);
+    display: grid;
+    align-items: center;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+</style>

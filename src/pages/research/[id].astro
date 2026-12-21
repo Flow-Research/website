@@ -1,0 +1,31 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content'
+import Detail from '@/layouts/Detail.astro'
+import Photo from '@/components/Photo.astro'
+import DirectoryCard from '@/components/DirectoryCard.astro'
+export async function getStaticPaths() {
+  return (await getCollection('research')).flatMap((theme) =>
+    theme.data.areas.map((area) => ({ params: { id: area.id }, props: { theme, area } })),
+  )
+}
+interface Props {
+  theme: CollectionEntry<'research'>
+  area: Props['theme']['data']['areas'][number]
+}
+const { theme, area } = Astro.props
+const related = theme.data.areas.filter((item) => item.id !== area.id)
+---
+
+<Detail section={theme.data.title} back={'/#' + theme.id} title={area.label} description={area.question}>
+  <Photo src={area.image} alt={area.alt} sizes="(max-width: 820px) 100vw,820px" eager />
+  <h2>{theme.data.title}</h2>
+  <p>{theme.data.description}</p>
+  <p>
+    See how these questions relate to our work on <a href="/projects/garden/">Garden</a> and{' '}
+    <a href="/projects/workstream/">Workstream</a>.
+  </p>
+  <h2>Related questions</h2>
+  {related.map((item) => (
+    <DirectoryCard title={item.label} description={item.question} href={'/research/' + item.id + '/'} />
+  ))}
+</Detail>

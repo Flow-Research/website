@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content'
+import Detail from '@/layouts/Detail.astro'
+import DirectoryCard from '@/components/DirectoryCard.astro'
+export function getStaticPaths() {
+  return ['people', 'publications', 'events'].map((collection) => ({ params: { collection } }))
+}
+const directories = {
+  people: {
+    title: 'People and teams',
+    description: 'Meet the teams behind Flow Research through their open-source work.',
+  },
+  events: { title: 'Events', description: 'Find talks, workshops and opportunities to meet the community.' },
+  publications: { title: 'Publications', description: 'Papers and technical reports from Flow Research.' },
+}
+const name = Astro.params.collection as keyof typeof directories
+const entries = await getCollection(name)
+const projects = name === 'people' ? await getCollection('projects') : []
+---
+
+<Detail section="Flow Research" {...directories[name]}>
+  {entries.map(({ id, data }) => (
+    <DirectoryCard title={data.title} description={data.description} href={`/${name}/${id}/`} />
+  ))}
+  {projects.map(({ data }) => (
+    <DirectoryCard
+      title={data.name + ' contributors'}
+      description={data.description}
+      href={data.openSourceUrl + '/graphs/contributors'}
+    />
+  ))}
+  {!entries.length && name !== 'people' && (
+    <p>
+      {name === 'events' ? 'No events are listed yet.' : 'No papers are listed yet.'}{' '}
+      <a href="/#research-themes">Explore research areas</a> or{' '}
+      <a href="https://discord.gg/sFrGu22Rq">join the community</a> for updates.
+    </p>
+  )}
+</Detail>

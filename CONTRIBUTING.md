@@ -1,26 +1,93 @@
 # Contributing
 
+Read the [website documentation](docs/README.md) for architecture, feature behavior,
+editing guides, and verification steps.
+
 ## Local setup
+
+Use Node.js 24 to match CI.
 
 ```bash
 npm ci
 npm run dev
 ```
 
+Astro serves the homepage from `src/pages/index.astro`. The shared document,
+navigation, footer, and chat live in `src/layouts/Layout.astro`. Use `.astro` components
+for static sections and native HTML controls such as `<details>` for accordions.
+Use TypeScript for browser interactions and import individual SVGs from
+`@phosphor-icons/core` in Astro components.
+
+Imports starting with `@/` resolve to `src/`. Shared design tokens live in
+`src/styles/variables.css`. Use the detail layout for pages with a heading,
+introduction and body. Use the directory card for lists of related pages.
+
+## Content
+
+Astro validates the seven collections in `src/content.config.ts`. Use a unique,
+lowercase filename such as `reviewing-agent-work.md` for each Markdown entry.
+The filename becomes the URL slug. Review content before merging because the
+build publishes entries automatically.
+
+| Under `src/content/` | What to edit |
+| --- | --- |
+| `research.json` | Add areas under a theme with a unique ID, label, question, icon, image filename and alt text. IDs determine the research page URLs. |
+| `projects/` | Copy an existing project and update its index, name, label, description, repository and Markdown body. |
+| `stories/` | Copy a card and set its order, title, category, date, reading time, image and alt text. A body creates a story page. An external href takes precedence. Cards with neither remain previews. |
+| `people/` | Use title for the name, plus description, role and a biography. |
+| `publications/` | Supply title, description, authors as a list, an ISO date and an optional paper URL in `url`. |
+| `events/` | Supply title, description, ISO date including time zone, location and optional registration URL. |
+| `resources/` | Supply title, description, order and icon. Add a body or link directly to a destination with `href`. |
+
+Store photos as JPEGs in `src/images/photos/` and reference just the filename.
+The current photo filenames retain the image IDs from the original Unsplash URLs.
+The Garden issue board comes from the [Garden README](https://github.com/Flow-Research/garden/blob/main/docs/assets/readme/issues-board.webp).
+The Workstream illustration follows its [documented process](https://github.com/Flow-Research/workstream#how-workstream-works).
+
+## Search and chat
+
+The production build indexes page content with Pagefind. Development search
+uses the smaller local index at `/knowledge.json`. The assistant retrieves
+passages from that index, then uses the browser's on-device model if already
+available. Otherwise it shows an excerpt and links. Model responses can be
+inaccurate. Questions stay in the browser. Only include public information
+in the collections and FAQ.
+
 ## Checks
 
-Run these before opening a PR:
-
 ```bash
+npm run format:check
 npm run lint
 npm run type-check
-npm run build
 npm run pr:test
+npm run build
+npm run check:links
+npm run test:e2e
+npm run lighthouse
 ```
 
-`npm run type-check` runs `tsc --noEmit` with `checkJs: false`; it checks JSX
-syntax and module resolution, not JavaScript types. The project is plain JSX
-with no TypeScript migration.
+Use `npm run format` to apply Prettier. Playwright uses installed Chrome by
+default. For bundled Chromium, run `npx playwright install chromium` and
+`CHROME_CHANNEL=chromium npm run test:e2e`. Lighthouse uses Chrome and saves
+its report in `.lighthouse/home.html`. Run `npm run check:links -- --external`
+for the network checks that also run weekly.
+
+Check keyboard focus, zoom and screen-reader navigation manually when changing
+interactive components. The automated accessibility checks cover only a
+subset of WCAG 2.2 AA.
+
+## Deployment
+
+Set `SITE_URL` at build time if the canonical origin differs from
+`https://flowresearch.tech`. Publish the complete `dist/` directory after
+`npm run build`, including `pagefind/`, `rss.xml` and `sitemap-index.xml`.
+The host should serve `404.html` with a 404 status. Astro embeds a content
+security policy in each page. Hosts that support `_headers` apply additional
+response headers. For other hosts, configure the rules in `public/_headers`
+in the hosting platform and verify the deployed headers.
+
+The dependency overrides pin the patched CSS parser under SVGO. Remove them
+once its dependency ranges accept the patched release and the audit passes.
 
 ## Pull request contract
 

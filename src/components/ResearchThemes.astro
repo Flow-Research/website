@@ -1,0 +1,74 @@
+---
+import Photo from '@/components/Photo.astro'
+import ArrowRight from '@phosphor-icons/core/regular/arrow-right.svg'
+import styles from './ResearchThemes.module.css'
+import { getCollection } from 'astro:content'
+
+const themes = (await getCollection('research'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ id, data }) => ({ ...data, id }))
+---
+
+<section class={styles.section} id="research-themes" aria-labelledby="research-themes-heading">
+  <div class={styles.inner}>
+    <aside class={styles.rail} aria-label="Research themes navigation">
+      <p class={styles.eyebrow} id="research-themes-heading">
+        Research Focus
+      </p>
+      <nav aria-label="Jump to research theme">
+        <ul class={styles.themeNav}>
+          {themes.map((theme, index) => (
+            <li>
+              <a
+                href={`#${theme.id}`}
+                class={styles.themeNavLink}
+                aria-current={index === 0 ? 'true' : undefined}
+              >
+                {theme.navLabel}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+
+    <div class={styles.content}>
+      <div class={styles.filterNote} role="status" hidden>
+        <span data-count></span>
+        <button type="button" class={styles.clearFilter}>
+          Clear filter
+        </button>
+      </div>
+      <p class={styles.noResults} data-empty hidden></p>
+      {themes.map((theme) => (
+        <div id={theme.id} data-theme class={styles.themeBlock}>
+          <div data-heading class={styles.themeHeader}>
+            <h2 class={styles.themeTitle}>{theme.title}</h2>
+            <p class={styles.themeDesc}>{theme.description}</p>
+          </div>
+          <div class={styles.cardsGrid} data-grid data-three={theme.areas.length === 3 || undefined}>
+            {theme.areas.map((area) => (
+              <a href={`/research/${area.id}/`} data-area class={styles.card}>
+                <div class={styles.cardMedia}>
+                  <Photo
+                    sizes="(max-width: 600px) 100vw, 350px"
+                    class={styles.cardImage}
+                    src={area.image}
+                    alt={area.alt}
+                  />
+                </div>
+                <h3 class={styles.cardTitle}>{area.label}</h3>
+                <span class={styles.cardCta}>
+                  <span>Learn more</span>
+                  <ArrowRight width={16} height={16} class={styles.cardCtaIcon} aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script src="../scripts/themes.ts"></script>

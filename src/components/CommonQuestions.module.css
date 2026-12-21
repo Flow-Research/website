@@ -22,7 +22,7 @@
   padding: 8px 14px;
   border-radius: 999px;
   background: rgba(22, 133, 184, 0.1);
-  color: #1685B8;
+  color: var(--color-link);
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 500;
@@ -37,7 +37,7 @@
   line-height: 1.08;
   letter-spacing: -0.03em;
   font-weight: 500;
-  color: #202124;
+  color: var(--color-text);
   max-width: 760px;
 }
 
@@ -46,7 +46,7 @@
   font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.75;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   max-width: 620px;
 }
 
@@ -57,10 +57,6 @@
 
 .item {
   border-bottom: 1px solid rgba(32, 33, 36, 0.14);
-}
-
-.questionWrap {
-  margin: 0;
 }
 
 .question {
@@ -74,16 +70,18 @@
   border: 0;
   cursor: pointer;
   text-align: left;
-  color: #202124;
-  transition: color 180ms ease, padding-bottom 280ms ease;
+  color: var(--color-text);
+  transition:
+    color 180ms ease,
+    padding-bottom 280ms ease;
 }
 
 .question:hover {
-  color: #1685B8;
+  color: var(--color-link);
 }
 
 .question:focus-visible {
-  outline: 2px solid #1685B8;
+  outline: 2px solid var(--color-link);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -103,14 +101,17 @@
   height: 20px;
   flex-shrink: 0;
   margin-top: 6px;
-  color: #5f6368;
+  color: var(--color-text-secondary);
 }
 
 .iconPlus,
 .iconMinus {
   position: absolute;
   inset: 0;
-  transition: opacity 220ms ease, transform 280ms ease, color 180ms ease;
+  transition:
+    opacity 220ms ease,
+    transform 280ms ease,
+    color 180ms ease;
 }
 
 .iconPlus {
@@ -125,37 +126,21 @@
 
 .question:hover .iconPlus,
 .question:hover .iconMinus {
-  color: #1685B8;
+  color: var(--color-link);
 }
 
-.itemOpen .iconPlus {
+.item[open] .iconPlus {
   opacity: 0;
   transform: rotate(90deg) scale(0.8);
 }
 
-.itemOpen .iconMinus {
+.item[open] .iconMinus {
   opacity: 1;
   transform: rotate(0deg) scale(1);
 }
 
-.itemOpen .question {
+.item[open] .question {
   padding-bottom: 14px;
-}
-
-/* Answer animation (grid trick for smooth height) */
-.answerOuter {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 320ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.itemOpen .answerOuter {
-  grid-template-rows: 1fr;
-}
-
-.answerInner {
-  overflow: hidden;
-  min-height: 0;
 }
 
 .answer {
@@ -164,14 +149,16 @@
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.85;
-  color: #5f6368;
+  color: var(--color-text-secondary);
   max-width: 760px;
   opacity: 0;
   transform: translateY(-4px);
-  transition: opacity 260ms ease, transform 260ms ease;
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
 }
 
-.itemOpen .answer {
+.item[open] .answer {
   opacity: 1;
   transform: translateY(0);
 }
@@ -234,7 +221,6 @@
   .question,
   .iconPlus,
   .iconMinus,
-  .answerOuter,
   .answer {
     transition: none !important;
   }
