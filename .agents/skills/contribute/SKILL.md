@@ -14,10 +14,14 @@ and provide the same evidence without them.
 1. Base new work on `dev` and target `dev` for pull requests. Read the issue
    or request. State one outcome, the affected pages or systems, and non-goals.
    Capture the current behavior before editing when screenshots will be required.
-2. Trace the change through its source, callers, and tests. For a new feature,
-   describe the intended behavior, failure cases, and verification plan before
-   coding. Record decisions that span sessions in the issue or project docs.
-3. Change the smallest unit you can verify independently. Identify any new
+2. Read [the documentation index](../../../docs/README.md). Select the relevant
+   feature, architecture, and design documents. Read them alongside the code,
+   callers, and tests to find where the behavior belongs.
+3. Before implementing a new feature, add or update its page in `docs/features/`.
+   Describe the intended behavior, boundaries, failure cases, and verification
+   steps. Link new pages from the index. Record decisions that span sessions
+   or contributors in `docs/decisions/`.
+4. Change the smallest unit you can verify independently. Identify any new
    data writes, permissions, external requests, or deployment requirements.
    Keep unrelated cleanup separate. When committing, use one commit per
    independently verifiable unit.
@@ -60,11 +64,15 @@ cannot establish that a user flow works.
 
 Read the final diff, including new files. Remove unrelated or generated
 changes from the proposed patch. Check callers, public URLs, accessibility,
-and deployment impact. Update relevant documentation when behavior changes.
+and deployment impact. For changed behavior, update the matching
+feature or design document in the same PR. Check its verification steps
+against the observed behavior and add any new user path.
 
 Use `.github/pull_request_template.md` for every PR. Fill all seven sections.
 Explain the outcome, reason or linked issue, scope and exclusions, documentation
-links (or `N/A`), checks and results, verification, risks, rollback, and follow-up.
+links, checks and results, verification, risks, rollback, and follow-up.
+In **Documentation**, link the matching feature or design document whenever
+the PR adds or changes behavior. Use `N/A` only when no documentation applies.
 Check only commands actually run and wrap each command in backticks.
 
 - Set **Result** to exactly `PASS`, `FAIL`, or `INCONCLUSIVE`. Include concrete

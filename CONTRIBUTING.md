@@ -1,5 +1,8 @@
 # Contributing
 
+Read the [website documentation](docs/README.md) for architecture, feature behavior,
+editing guides, and verification steps.
+
 ## Local setup
 
 Use Node.js 24 to match CI.
