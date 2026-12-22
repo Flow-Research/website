@@ -1,7 +1,6 @@
 ---
 import Photo from '@/components/Photo.astro'
 import ArrowRight from '@phosphor-icons/core/regular/arrow-right.svg'
-import styles from './ResearchThemes.module.css'
 import { getCollection } from 'astro:content'
 
 const themes = (await getCollection('research'))
@@ -9,19 +8,26 @@ const themes = (await getCollection('research'))
   .map(({ id, data }) => ({ ...data, id }))
 ---
 
-<section class={styles.section} id="research-themes" aria-labelledby="research-themes-heading">
-  <div class={styles.inner}>
-    <aside class={styles.rail} aria-label="Research themes navigation">
-      <p class={styles.eyebrow} id="research-themes-heading">
+<section
+  class="pt-18 bg-white max-[769px]:pt-12"
+  id="research-themes"
+  aria-labelledby="research-themes-heading"
+>
+  <div class="site-frame grid grid-cols-[minmax(0,280px)_minmax(0,1fr)] gap-12 items-start max-[1181px]:grid-cols-[minmax(0,220px)_minmax(0,1fr)] max-[1181px]:gap-8 max-[981px]:grid-cols-1 max-[981px]:gap-2">
+    <aside
+      class="sticky top-22 self-start pb-6 max-[981px]:static max-[981px]:pb-2 max-[981px]:mb-4 max-[981px]:border-b max-[981px]:border-b-line"
+      aria-label="Research themes navigation"
+    >
+      <p class="text-sm font-medium leading-5 text-secondary mb-5" id="research-themes-heading">
         Research Focus
       </p>
       <nav aria-label="Jump to research theme">
-        <ul class={styles.themeNav}>
+        <ul class="flex flex-col gap-2.5 max-[981px]:flex-row max-[981px]:flex-wrap max-[981px]:gap-y-2 max-[981px]:gap-x-5">
           {themes.map((theme, index) => (
             <li>
               <a
                 href={`#${theme.id}`}
-                class={styles.themeNavLink}
+                class="text-base leading-[1.6] text-link inline-flex items-start gap-1.5 transition-colors cursor-pointer text-left hover:text-link hover:underline hover:underline-offset-[3px] aria-[current=true]:text-link aria-[current=true]:font-medium"
                 aria-current={index === 0 ? 'true' : undefined}
               >
                 {theme.navLabel}
@@ -32,35 +38,63 @@ const themes = (await getCollection('research'))
       </nav>
     </aside>
 
-    <div class={styles.content}>
-      <div class={styles.filterNote} role="status" hidden>
+    <div class="min-w-0">
+      <div
+        class="mb-6 py-3 px-4 bg-subtle border border-line-light rounded-md text-sm text-secondary flex items-center justify-between gap-4 flex-wrap leading-normal [&_strong]:text-ink"
+        role="status"
+        hidden
+      >
         <span data-count></span>
-        <button type="button" class={styles.clearFilter}>
+        <button
+          type="button"
+          class="text-link font-medium py-1 cursor-pointer text-sm leading-normal hover:underline"
+        >
           Clear filter
         </button>
       </div>
-      <p class={styles.noResults} data-empty hidden></p>
+      <p class="pt-6 pb-2 text-secondary text-base leading-[1.7]" data-empty hidden></p>
       {themes.map((theme) => (
-        <div id={theme.id} data-theme class={styles.themeBlock}>
-          <div data-heading class={styles.themeHeader}>
-            <h2 class={styles.themeTitle}>{theme.title}</h2>
-            <p class={styles.themeDesc}>{theme.description}</p>
+        <div
+          id={theme.id}
+          data-theme
+          class="pb-14 mb-14 border-b border-b-line scroll-mt-22 last:border-b-0 last:mb-0 last:pb-18 max-[981px]:scroll-mt-19 max-[769px]:pb-10 max-[769px]:mb-10 max-[769px]:last:pb-12"
+        >
+          <div data-heading class="mb-7 max-w-[720px]">
+            <h2 class="font-display text-[clamp(32px,3.5vw,48px)] leading-[1.18] tracking-[-0.01em] font-medium text-ink mb-4">
+              {theme.title}
+            </h2>
+            <p class="text-base leading-prose text-copy max-w-[640px]">{theme.description}</p>
           </div>
-          <div class={styles.cardsGrid} data-grid data-three={theme.areas.length === 3 || undefined}>
+          <div
+            class="grid grid-cols-4 gap-y-8 gap-x-6 min-[1281px]:data-three:grid-cols-3 max-[1281px]:grid-cols-3 max-[981px]:grid-cols-2 max-[769px]:gap-y-7 max-[769px]:gap-x-5 max-[601px]:grid-cols-1 max-[601px]:gap-7"
+            data-grid
+            data-three={theme.areas.length === 3 || undefined}
+          >
             {theme.areas.map((area) => (
-              <a href={`/research/${area.id}/`} data-area class={styles.card}>
-                <div class={styles.cardMedia}>
+              <a
+                href={`/research/${area.id}/`}
+                data-area
+                class="group/card flex flex-col min-w-0 focus-visible:outline-offset-4 focus-visible:rounded-xs"
+              >
+                <div class="w-full aspect-[4/3] bg-subtle rounded-md overflow-hidden mb-4 relative max-[601px]:aspect-[16/10]">
                   <Photo
                     sizes="(max-width: 600px) 100vw, 350px"
-                    class={styles.cardImage}
+                    class="size-full object-cover block transition-transform duration-280 group-hover/card:transform-[scale(1.02)]"
                     src={area.image}
                     alt={area.alt}
                   />
                 </div>
-                <h3 class={styles.cardTitle}>{area.label}</h3>
-                <span class={styles.cardCta}>
+                <h3 class="font-display text-xl leading-[1.35] font-normal text-ink mb-2.5 tracking-[-0.005em] group-hover/card:text-link max-[769px]:text-lg">
+                  {area.label}
+                </h3>
+                <span class="text-sm font-medium leading-5 text-ink inline-flex items-center gap-1.5 mt-auto transition-colors group-hover/card:text-link">
                   <span>Learn more</span>
-                  <ArrowRight width={16} height={16} class={styles.cardCtaIcon} aria-hidden="true" />
+                  <ArrowRight
+                    width={16}
+                    height={16}
+                    class="transition-transform group-hover/card:translate-x-[3px]"
+                    aria-hidden="true"
+                  />
                 </span>
               </a>
             ))}

@@ -123,3 +123,17 @@ test('model integration uses site passages and disposes the session', async ({ p
   await expect(page.locator('[data-history]')).toContainText('Grounded reply')
   await expect(page.locator('body')).toHaveAttribute('data-disposed', 'yes')
 })
+
+test('homepage motion follows the visitor preference and reveals the stories', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const word = page.locator('[data-word]')
+  const firstStory = page.locator('[data-carousel-item]').first()
+  await expect(word).not.toHaveCSS('animation-name', 'none')
+  await expect(firstStory).toHaveCSS('opacity', '0')
+  await firstStory.scrollIntoViewIfNeeded()
+  await expect(firstStory).toHaveCSS('opacity', '1')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(word).toHaveCSS('animation-name', 'none')
+  await expect(firstStory).toHaveCSS('opacity', '1')
+})

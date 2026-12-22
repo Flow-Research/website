@@ -1,34 +1,52 @@
 ---
 import ArrowDown from '@phosphor-icons/core/regular/arrow-down.svg'
-import styles from './Hero.module.css'
 ---
 
-<section data-hero class={styles.hero} aria-label="Research areas introduction">
-  <div class={styles.liquidBg} aria-hidden="true">
-    <div data-blob-a class={`${styles.blob} ${styles.blobA}`} />
-    <div data-blob-b class={`${styles.blob} ${styles.blobB}`} />
+<section
+  data-hero
+  class="relative bg-white min-h-[calc(100svh_-_var(--header-height))] py-16 overflow-hidden flex items-stretch max-[769px]:min-h-[calc(88svh_-_var(--header-height))]"
+  aria-label="Research areas introduction"
+>
+  <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-white" aria-hidden="true">
+    <div
+      data-blob-a
+      class="absolute top-0 left-0 rounded-full blur-[40px] opacity-90 will-change-transform size-[min(58vw,760px)] hero-glow-left"
+    />
+    <div
+      data-blob-b
+      class="absolute top-0 left-0 rounded-full blur-[40px] opacity-90 will-change-transform size-[min(46vw,620px)] hero-glow-right"
+    />
   </div>
-  <div class={styles.inner}>
-    <div class={styles.copy}>
-      <h1 class={styles.title}>
+  <div class="site-frame relative z-2 min-h-full flex flex-col items-center justify-center pb-10">
+    <div class="w-full max-w-[1200px] mx-auto text-center relative z-2 py-6">
+      <h1 class="font-display text-[clamp(40px,6.5vw,104px)] leading-[1.05] tracking-[-0.02em] font-medium text-ink mb-6 text-balance max-[769px]:text-[clamp(38px,9.5vw,56px)] max-[769px]:leading-[1.08] max-[481px]:text-[42px]">
         <span>Research the </span>
-        <span class={styles.flipWord}>
-          <span data-word class={styles.flipWordInner}>
+        <span class="inline-block align-baseline [perspective:600px]">
+          <span
+            data-word
+            class="inline-block origin-[50%_70%] animate-flip-word [will-change:transform,opacity,filter] whitespace-nowrap motion-reduce:animate-none"
+          >
             future.
           </span>
         </span>
         <span> Build what’s next.</span>
       </h1>
-      <p class={styles.lead}>
+      <p class="text-lg leading-prose text-copy max-w-[760px] mx-auto max-[769px]:text-base">
         Flow Research is an independent research lab exploring digital autonomy, applied AI, and protocol
         design. We investigate emerging ideas, share our findings, and translate research into practical
         software built for real-world impact.
       </p>
     </div>
 
-    <a class={styles.scrollDown} href="#research-themes">
-      <span class={styles.scrollDownText}>Scroll down</span>
-      <span class={styles.scrollDownIcon} aria-hidden="true">
+    <a
+      class="group/scroll-down absolute left-1/2 bottom-4.5 -translate-x-1/2 z-3 inline-flex flex-col items-center gap-2.5 text-secondary text-sm leading-[1.2] hover:text-ink max-[769px]:bottom-3"
+      href="#research-themes"
+    >
+      <span class="block">Scroll down</span>
+      <span
+        class="size-7 inline-flex items-center justify-center text-secondary animate-bounce-arrow group-hover/scroll-down:text-ink motion-reduce:animate-none"
+        aria-hidden="true"
+      >
         <ArrowDown width={18} height={18} aria-hidden="true" />
       </span>
     </a>

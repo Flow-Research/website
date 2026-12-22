@@ -3,7 +3,6 @@ import CaretDownBold from '@phosphor-icons/core/bold/caret-down-bold.svg'
 import ArrowUpRightBold from '@phosphor-icons/core/bold/arrow-up-right-bold.svg'
 import List from '@phosphor-icons/core/regular/list.svg'
 import X from '@phosphor-icons/core/regular/x.svg'
-import styles from './Header.module.css'
 import logo from '@/images/logo.svg?url'
 import { topNav, navigation } from '@/data/navigation'
 
@@ -12,49 +11,84 @@ const menus = [researchMenu, resourcesMenu]
 const onHome = Astro.url.pathname === '/'
 const destination = (href: string) => (!onHome && href.startsWith('#') ? '/' + href : href)
 const { featured } = resourcesMenu
+
+const navLink =
+  'group/nav-link inline-flex items-center gap-1.5 py-2.5 px-3 text-sm font-medium leading-3.5 text-secondary rounded-md whitespace-nowrap transition-colors ease-[ease] relative hover:text-ink hover:bg-ink/4 aria-expanded:text-link aria-expanded:bg-focus/6'
+const mobileLink =
+  'group/mobile-link w-full flex items-center justify-between gap-4 py-4.5 px-6 text-base text-ink text-left aria-expanded:text-link max-[481px]:py-4 max-[481px]:px-5'
 ---
 
-<header class={styles.header} data-header>
-  <div class={styles.inner}>
-    <a class={styles.brand} href="/" aria-label="Flow Research home">
-      <img src={logo} alt="Flow Research" class={styles.brandLogo} />
+<header
+  class:list={[
+    'sticky top-0 z-500 bg-white border-b border-b-transparent transition duration-220 ease-[ease]',
+    'data-scrolled:bg-white/72 data-scrolled:[backdrop-filter:saturate(160%)_blur(20px)]',
+    'data-scrolled:border-b-ink/6 data-scrolled:not-data-open:shadow-card data-open:bg-white/72',
+    'data-open:[backdrop-filter:saturate(160%)_blur(20px)] data-open:border-b-ink/6',
+  ]}
+  data-header
+>
+  <div class="site-frame min-h-[var(--header-height)] flex items-center justify-between gap-6 relative z-2">
+    <a
+      class="inline-flex items-center gap-2 shrink-0 min-w-0 relative z-5"
+      href="/"
+      aria-label="Flow Research home"
+    >
+      <img src={logo} alt="Flow Research" class="block h-7 w-auto" />
     </a>
-    <nav class={styles.desktopNav} aria-label="Primary navigation">
+    <nav class="flex items-center gap-1.5 mx-auto mobile-nav:hidden" aria-label="Primary navigation">
       {topNav.map((item) =>
         menus.some((menu) => menu.id === item.id) ? (
-          <div class={styles.navItem}>
+          <div class="relative inline-flex items-center">
             <button
               type="button"
               data-menu-trigger={item.id}
-              class:list={[styles.navLink, styles.navButton]}
+              class={navLink}
               aria-expanded="false"
               aria-controls={`mega-menu-${item.id}`}
             >
               <span>{item.label}</span>
-              <CaretDownBold width={14} height={14} class={styles.navCaret} aria-hidden="true" />
+              <CaretDownBold
+                width={14}
+                height={14}
+                class="shrink-0 text-secondary mt-px transition duration-200 ease-[ease] group-aria-expanded/nav-link:text-link group-aria-expanded/nav-link:rotate-180 group-hover/nav-link:text-link"
+                aria-hidden="true"
+              />
             </button>
           </div>
         ) : (
-          <a class={styles.navLink} href={destination(item.href)}>
+          <a class={navLink} href={destination(item.href)}>
             <span>{item.label}</span>
             {item.id === 'learn' && (
-              <ArrowUpRightBold width={14} height={14} class={styles.navCaretArrow} aria-hidden="true" />
+              <ArrowUpRightBold
+                width={14}
+                height={14}
+                class="shrink-0 text-secondary mt-px transition ease-[ease] group-hover/nav-link:transform-[translate(2px,-2px)] group-hover/nav-link:text-link"
+                aria-hidden="true"
+              />
             )}
           </a>
         ),
       )}
     </nav>
-    <div class={styles.actions}>
-      <a class={styles.signInBtn} href="/search/">
+    <div class="flex items-center gap-2 ml-0 mobile-nav:hidden">
+      <a class="secondary-link leading-normal" href="/search/">
         Search
       </a>
-      <a class={styles.talkBtn} href="https://discord.gg/sFrGu22Rq">
+      <a
+        class="pill-link border-link bg-link text-white leading-normal hover:bg-[#1a95cc] hover:border-[#1a95cc] hover:shadow-[0_1px_2px_rgba(60,64,67,0.2)]"
+        href="https://discord.gg/sFrGu22Rq"
+      >
         Talk to our team
       </a>
     </div>
     <button
       type="button"
-      class={styles.mobileToggle}
+      class:list={[
+        'size-10 hidden items-center justify-center rounded-full text-secondary ml-auto bg-transparent',
+        'cursor-pointer hover:bg-soft hover:text-ink',
+        'mobile-nav:inline-flex aria-expanded:[&_svg:first-child]:hidden',
+        'aria-[expanded=false]:[&_svg:last-child]:hidden',
+      ]}
       aria-label="Open menu"
       aria-expanded="false"
       aria-controls="mobile-nav"
@@ -64,42 +98,81 @@ const { featured } = resourcesMenu
     </button>
   </div>
 
-  <div class={styles.megaShell} data-shell inert>
-    <div class={styles.megaBridge} aria-hidden="true"></div>
+  <div
+    class:list={[
+      'absolute top-full inset-x-0 pt-3 pointer-events-none opacity-0 transform-[translateY(-8px)]',
+      'transition duration-220 z-40 [&:not([inert])]:pointer-events-auto [&:not([inert])]:opacity-100',
+      '[&:not([inert])]:transform-[translateY(0)]',
+      'mobile-nav:hidden',
+    ]}
+    data-shell
+    inert
+  >
+    <div class="absolute top-0 inset-x-0 h-3.5" aria-hidden="true"></div>
     {menus.map((menu) => (
       <div
         id={`mega-menu-${menu.id}`}
-        class={styles.megaPanel}
+        class="site-frame rounded-3xl bg-white border border-ink/8 shadow-mega-panel overflow-clip"
         role="region"
         aria-label={menu.eyebrow + ' menu'}
         data-mega-panel
         hidden
       >
-        <div class={styles.megaPanelInner}>
-          <div class:list={[styles.megaInner, 'items' in menu && styles.megaInnerResources]}>
-            <div class={styles.megaIntro}>
-              <p class={styles.megaEyebrow}>{menu.eyebrow}</p>
-              <h2 class={styles.megaTitle}>{menu.heading}</h2>
-              <a class={styles.megaCta} href={destination(menu.cta.href)}>
+        <div class="pt-8 pb-7 px-8 animate-menu motion-reduce:animate-none">
+          <div class="grid grid-cols-[minmax(220px,300px)_minmax(0,1fr)] gap-0 items-stretch min-h-[320px]">
+            <div class="py-2 pl-1 pr-8 border-r border-r-ink/8 flex flex-col items-start">
+              <p class="mb-3.5 text-xs leading-[1.3] font-semibold tracking-[0.08em] uppercase text-secondary">
+                {menu.eyebrow}
+              </p>
+              <h2 class="font-display text-[32px] leading-[1.15] font-medium tracking-[-0.02em] text-ink max-w-[260px] text-balance">
+                {menu.heading}
+              </h2>
+              <a
+                class="mt-auto pt-7 inline-flex items-center gap-2 text-sm font-medium leading-5 text-link transition-[color,gap] ease-[ease] hover:text-[#0f6a94] hover:gap-2.5 focus-visible:rounded-md"
+                href={destination(menu.cta.href)}
+              >
                 <span>{menu.cta.label}</span>
                 <ArrowUpRightBold width={15} height={15} aria-hidden="true" />
               </a>
             </div>
-            <div class={'groups' in menu ? styles.megaContent : styles.megaContentResources}>
+            <div
+              class={
+                'groups' in menu
+                  ? 'grid grid-cols-2 gap-0 pl-8'
+                  : 'grid grid-cols-[minmax(0,1.5fr)_minmax(260px,0.8fr)] gap-0 pl-8 min-w-0'
+              }
+            >
               {('groups' in menu ? menu.groups : [{ title: 'Explore', items: menu.items }]).map((group) => (
-                <div class={styles.megaGroup}>
-                  <p class={styles.megaGroupTitle}>{group.title}</p>
-                  <ul class:list={[styles.megaList, 'items' in menu && styles.megaListTwoCol]}>
+                <div
+                  class:list={[
+                    'min-w-0 py-2 not-first:border-l not-first:border-l-ink/8 not-first:pl-8 not-first:pr-0',
+                    'items' in menu ? 'pr-8' : 'pr-7',
+                  ]}
+                >
+                  <p class="mb-4.5 text-xs leading-[1.4] font-semibold tracking-[0.06em] uppercase text-muted">
+                    {group.title}
+                  </p>
+                  <ul class={'items' in menu ? 'grid grid-cols-2 gap-y-2 gap-x-6' : 'flex flex-col gap-1.5'}>
                     {group.items.map((item) => (
                       <li>
-                        <a class={styles.megaLink} href={destination(item.href)}>
-                          <span class={styles.megaLinkIcon} aria-hidden="true">
+                        <a
+                          class="group/mega-link focus-visible:rounded-md flex items-center gap-3.5 py-2.5 px-3 -mx-3 rounded-lg transition ease-[ease] hover:bg-focus/5"
+                          href={destination(item.href)}
+                        >
+                          <span
+                            class="size-9 shrink-0 inline-flex items-center justify-center rounded-[10px] bg-white/70 border border-ink/6 text-secondary overflow-hidden [&_img]:size-5.5 [&_img]:object-contain [&_img]:block"
+                            aria-hidden="true"
+                          >
                             <img src={item.icon} alt="" />
                           </span>
-                          <span class={styles.megaLinkText}>
-                            <span class={styles.megaLinkLabel}>{item.label}</span>
+                          <span class="min-w-0 flex flex-col gap-[3px]">
+                            <span class="inline-flex items-center gap-1.5 text-sm leading-[1.35] font-medium text-ink transition-colors ease-[ease] group-hover/mega-link:text-link">
+                              {item.label}
+                            </span>
                             {'description' in item && (
-                              <span class={styles.megaLinkDesc}>{item.description}</span>
+                              <span class="text-[13px] leading-[1.55] text-secondary font-normal max-w-[320px]">
+                                {item.description}
+                              </span>
                             )}
                           </span>
                         </a>
@@ -109,24 +182,41 @@ const { featured } = resourcesMenu
                 </div>
               ))}
               {'featured' in menu && (
-                <div class={styles.featuredPanel}>
-                  <p class={styles.featuredEyebrow}>{featured.eyebrow}</p>
-                  <a class={styles.featuredCard} href={destination(featured.href)}>
-                    <div class={styles.featuredIconWrap} aria-hidden="true">
-                      <img src={featured.icon} alt="" class={styles.featuredIcon} />
+                <div class="border-l border-l-ink/8 py-2 pl-8 min-w-0 flex flex-col">
+                  <p class="mb-4.5 text-xs leading-[1.4] font-semibold tracking-[0.06em] uppercase text-muted">
+                    {featured.eyebrow}
+                  </p>
+                  <a
+                    class:list={[
+                      'group/featured-card focus-visible:rounded-md',
+                      'flex flex-col gap-4.5 p-5 rounded-[18px] featured-surface border border-ink/6 min-h-[220px]',
+                      'transition ease-[ease] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(32,33,36,0.08)]',
+                      'hover:border-focus/16',
+                    ]}
+                    href={destination(featured.href)}
+                  >
+                    <div
+                      class="size-13 rounded-[14px] bg-white/90 border border-ink/6 flex items-center justify-center shadow-[0_2px_6px_rgba(32,33,36,0.04)]"
+                      aria-hidden="true"
+                    >
+                      <img src={featured.icon} alt="" class="size-7 object-contain block" />
                     </div>
-                    <div class={styles.featuredBody}>
-                      <span class={styles.featuredTitle}>
+                    <div class="flex flex-col gap-2 min-w-0">
+                      <span class="inline-flex items-center gap-2 font-display text-[22px] leading-tight font-medium tracking-[-0.01em] text-ink">
                         {featured.title}
                         <ArrowUpRightBold
                           width={14}
                           height={14}
-                          class={styles.megaExternal}
+                          class="shrink-0 text-muted transition ease-[ease] group-hover/featured-card:text-link group-hover/featured-card:transform-[translate(1px,-1px)]"
                           aria-hidden="true"
                         />
                       </span>
-                      <span class={styles.featuredDesc}>{featured.description}</span>
-                      <span class={styles.featuredMeta}>Resource</span>
+                      <span class="text-sm leading-[1.7] text-secondary max-w-[280px]">
+                        {featured.description}
+                      </span>
+                      <span class="mt-auto pt-2.5 text-xs leading-[1.4] font-medium text-link tracking-[0.01em]">
+                        Resource
+                      </span>
                     </div>
                   </a>
                 </div>
@@ -138,36 +228,54 @@ const { featured } = resourcesMenu
     ))}
   </div>
 
-  <div class={styles.mobilePanel} id="mobile-nav" hidden>
-    <ul class={styles.mobileNavList}>
+  <div
+    class="desktop-nav:hidden absolute top-full inset-x-0 bg-white/96 [backdrop-filter:blur(18px)_saturate(140%)] border-b border-b-ink/8 shadow-[0_18px_40px_rgba(32,33,36,0.08)] max-h-[calc(100dvh_-_64px)] overflow-y-auto pt-2 pb-5"
+    id="mobile-nav"
+    hidden
+  >
+    <ul>
       {topNav.map((item) => {
         const menu = menus.find((menu) => menu.id === item.id)
         return (
-          <li class={styles.mobileNavItem}>
+          <li class="border-b border-b-soft">
             {menu ? (
               <>
                 <button
                   type="button"
-                  class={styles.mobileNavButton}
+                  class={mobileLink}
                   aria-expanded="false"
                   aria-controls={`mobile-menu-${item.id}`}
                 >
                   <span>{item.label}</span>
-                  <CaretDownBold width={16} height={16} class={styles.mobileCaret} aria-hidden="true" />
+                  <CaretDownBold
+                    width={16}
+                    height={16}
+                    class="transition-transform ease-[ease] text-secondary shrink-0 group-aria-expanded/mobile-link:rotate-180 group-aria-expanded/mobile-link:text-link"
+                    aria-hidden="true"
+                  />
                 </button>
-                <div class={styles.mobileSub} id={`mobile-menu-${item.id}`} hidden>
+                <div class="pt-0.5 pb-5 px-6 max-[481px]:px-5" id={`mobile-menu-${item.id}`} hidden>
                   {('groups' in menu ? menu.groups : [{ title: '', items: menu.items }]).map((group) => (
-                    <div class={styles.mobileSubGroup}>
-                      {group.title && <p class={styles.mobileSubTitle}>{group.title}</p>}
-                      <ul class={styles.mobileSubList}>
+                    <div class="mb-5 last-of-type:mb-3">
+                      {group.title && (
+                        <p class="text-xs leading-normal font-semibold text-muted uppercase tracking-[0.06em] mt-2.5 mb-3 mx-0">
+                          {group.title}
+                        </p>
+                      )}
+                      <ul class="flex flex-col gap-2">
                         {group.items.map((entry) => (
                           <li>
-                            <a class={styles.mobileSubLink} href={destination(entry.href)}>
-                              <img src={entry.icon} alt="" class={styles.mobileSubIcon} />
+                            <a
+                              class="flex items-start gap-3 text-copy text-sm leading-5 py-2 hover:text-link"
+                              href={destination(entry.href)}
+                            >
+                              <img src={entry.icon} alt="" class="size-5.5 shrink-0 mt-px" />
                               {'description' in entry ? (
-                                <span class={styles.mobileSubTextWrap}>
-                                  <span class={styles.mobileSubLabel}>{entry.label}</span>
-                                  <span class={styles.mobileSubDesc}>{entry.description}</span>
+                                <span class="flex flex-col gap-0.5 min-w-0">
+                                  <span class="text-ink text-sm leading-[1.4]">{entry.label}</span>
+                                  <span class="block text-xs text-secondary mt-0.5 leading-normal">
+                                    {entry.description}
+                                  </span>
                                 </span>
                               ) : (
                                 <span>{entry.label}</span>
@@ -178,21 +286,19 @@ const { featured } = resourcesMenu
                       </ul>
                     </div>
                   ))}
-                  <a class={styles.mobileTopCta} href={destination(menu.cta.href)}>
+                  <a
+                    class="inline-flex items-center pt-2.5 pb-1 text-link text-sm leading-normal font-medium"
+                    href={destination(menu.cta.href)}
+                  >
                     {menu.cta.label}
                   </a>
                 </div>
               </>
             ) : (
-              <a class={styles.mobileNavLink} href={destination(item.href)}>
+              <a class={mobileLink} href={destination(item.href)}>
                 <span>{item.label}</span>
                 {item.id === 'learn' && (
-                  <ArrowUpRightBold
-                    width={16}
-                    height={16}
-                    class={styles.mobileExternalIcon}
-                    aria-hidden="true"
-                  />
+                  <ArrowUpRightBold width={16} height={16} class="text-muted shrink-0" aria-hidden="true" />
                 )}
               </a>
             )}
@@ -200,11 +306,11 @@ const { featured } = resourcesMenu
         )
       })}
     </ul>
-    <div class={styles.mobileActions}>
-      <a class={styles.signInBtnMobile} href="/search/">
+    <div class="flex gap-2.5 pt-4 pb-2 px-6 mt-1 max-[481px]:px-5 max-[481px]:flex-col">
+      <a class="secondary-link min-h-10 leading-normal" href="/search/">
         Search
       </a>
-      <a class={styles.talkBtnMobile} href="https://discord.gg/sFrGu22Rq">
+      <a class="primary-link min-h-10 leading-normal" href="https://discord.gg/sFrGu22Rq">
         Talk to our team
       </a>
     </div>

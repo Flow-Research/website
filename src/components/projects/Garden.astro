@@ -1,0 +1,233 @@
+---
+import Capability from './Capability.astro'
+
+const journey = [
+  {
+    title: 'Ask',
+    size: 'w-[60%] lg:w-auto lg:min-h-[calc(var(--garden-step)*2)] lg:row-start-2',
+    description: 'Frame a question or task.',
+    tone: 'bg-brand-100 text-brand-1000',
+  },
+  {
+    title: 'Approve',
+    size: 'w-[70%] lg:w-auto lg:min-h-[calc(var(--garden-step)*3)] lg:row-start-2',
+    description: 'Check actions and results.',
+    tone: 'bg-brand-200 text-brand-1000',
+  },
+  {
+    title: 'Connect',
+    size: 'w-[80%] lg:w-auto lg:min-h-[calc(var(--garden-step)*4)] lg:row-start-2',
+    description: 'Bring in approved tools.',
+    tone: 'bg-[#45acdb] text-brand-1000',
+  },
+  {
+    title: 'Share',
+    size: 'w-[90%] lg:w-auto lg:min-h-[calc(var(--garden-step)*5)] lg:row-span-2 lg:row-start-1',
+    description: 'Build on and add to the team’s knowledge.',
+    tone: 'bg-brand text-brand-1000',
+  },
+  {
+    title: 'Automate',
+    size: 'w-[100%] lg:w-auto lg:min-h-[calc(var(--garden-step)*6)] lg:row-span-2 lg:row-start-1',
+    description: 'Shape a workflow around the work.',
+    tone: 'bg-brand-800 text-white',
+  },
+]
+
+const tools = ['Email', 'Calendar', 'Documents', 'GitHub', 'Discord']
+const skills = ['summarize-paper', 'compare papers', 'review a change']
+const workflowSteps = ['Collect source notes', 'Prepare a draft', 'Request review']
+const workspaceViews = ['Agent', 'Tasks', 'Skills']
+const agentNotes = ['Source links', 'Draft for review', 'Human judgment']
+
+const connections = [
+  { title: 'Research', description: 'Questions, evidence and methods', href: '/#research-themes' },
+  { title: 'Garden', description: 'Tools and shared context', href: null },
+  { title: 'Workstream', description: 'Tasks, review and contribution', href: '/projects/workstream/' },
+  { title: 'Fellowships', description: 'People, learning and collaboration', href: '/resources/fellowship/' },
+]
+
+const labelClass = 'text-[clamp(14px,0.9vw,18px)] font-semibold tracking-[-0.02em] text-brand-700'
+const itemText = 'text-[clamp(15px,0.9vw,18px)] leading-[1.3] tracking-[-0.03em]'
+---
+
+<section aria-labelledby="garden-audience-title" class="garden-audience project-section">
+  <div class="project-container lg:grid lg:grid-cols-5 lg:gap-x-[clamp(8px,0.6vw,12px)]">
+    <div class="relative lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:pb-[clamp(40px,5.2vw,104px)]">
+      <h2 id="garden-audience-title" class="project-title">
+        Who it is for
+      </h2>
+      <p class="project-lead mt-6 max-w-[780px]">
+        Garden is being built for researchers, engineers and technical project managers. Start with a
+        question, then bring in the information and tools the work needs. Keep your judgment involved as the
+        task grows.
+      </p>
+    </div>
+    <p class:list={[labelClass, 'mt-10 lg:col-span-2 lg:col-start-1 lg:row-start-3 lg:mt-0 lg:pt-5']}>
+      Start with the question
+    </p>
+    <ol class="mt-3 flex flex-col gap-2 border-l-2 [--garden-step:clamp(64px,4.2vw,84px)] border-dotted border-brand/60 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:grid lg:grid-cols-subgrid lg:grid-rows-subgrid lg:items-end lg:gap-x-[clamp(8px,0.6vw,12px)] lg:gap-y-0 lg:border-b-2 lg:border-l-0">
+      {journey.map(({ title, description, tone, size }) => (
+        <li
+          class:list={[
+            'rounded-r-[clamp(16px,1.1vw,22px)] px-5 py-5 lg:rounded-r-none lg:rounded-t-[clamp(16px,1.1vw,22px)] lg:px-[clamp(18px,1.4vw,28px)] lg:pt-[clamp(18px,1.6vw,32px)] lg:pb-4',
+            size,
+            tone,
+          ]}
+        >
+          <h3 class="project-card-title">{title}</h3>
+          <p class="mt-2 text-[clamp(15px,1vw,20px)] leading-[1.45] tracking-[-0.03em]">{description}</p>
+        </li>
+      ))}
+    </ol>
+    <p
+      class:list={[
+        labelClass,
+        'mt-3 lg:col-span-2 lg:col-start-4 lg:row-start-3 lg:mt-0 lg:pt-5 lg:text-right',
+      ]}
+    >
+      Build on your expertise
+    </p>
+  </div>
+</section>
+<section
+  aria-labelledby="garden-capabilities-title"
+  class="garden-capabilities project-section lg:pt-[clamp(48px,4vw,80px)]"
+>
+  <div class="project-container">
+    <h2 id="garden-capabilities-title" class="project-title">
+      What you can inspect today
+    </h2>
+    <div class="mt-10 grid gap-[clamp(16px,1.15vw,23px)] md:grid-cols-2 lg:mt-[clamp(48px,3.1vw,62px)] lg:grid-cols-4">
+      <Capability
+        title="Personal agent workspace"
+        description="Keep conversations and agent activity connected to your and the team’s work."
+        class="md:col-span-2"
+      >
+        <p class="flex items-center gap-3.5 text-[clamp(16px,1vw,20px)] leading-[1.35] tracking-[-0.03em]">
+          <span aria-hidden="true" class="size-[clamp(24px,1.6vw,32px)] shrink-0 rounded-full bg-brand" />
+          Draft ready. Check the claims against the linked sources.
+        </p>
+        <ul aria-label="Agent response details" class="mt-3 flex flex-wrap gap-2.5">
+          {agentNotes.map((note) => (
+            <li class="rounded-full bg-brand-100 px-4 py-1.5 text-[clamp(12px,0.8vw,16px)] leading-[1.3] text-brand-900 font-code">
+              {note}
+            </li>
+          ))}
+        </ul>
+      </Capability>
+      <Capability
+        title="Connected tools"
+        description="Bring configured tools into the workspace, with access limited to what the work requires."
+      >
+        <ul aria-label="Example tools" class="flex flex-wrap gap-2.5">
+          {tools.map((tool) => (
+            <li class:list={['rounded-[12px] border border-[#dcebf3] px-4 py-2.5', itemText]}>{tool}</li>
+          ))}
+        </ul>
+      </Capability>
+      <Capability title="Shared skills" description="Make useful instructions available for repeated tasks.">
+        <ul aria-label="Example skills" class="space-y-2.5">
+          {skills.map((skill) => (
+            <li class:list={['rounded-[12px] bg-[#fafafa] px-4 py-3', itemText]}>
+              <span aria-hidden="true" class="mr-1.5 text-brand">
+                /
+              </span>
+              {skill}
+            </li>
+          ))}
+        </ul>
+      </Capability>
+      <Capability title="Task workflows" description="Inspect the steps and results of supported agent runs.">
+        <ol aria-label="Example workflow" class="space-y-3">
+          {workflowSteps.map((step, index) => (
+            <li class:list={['flex items-center gap-3', itemText]}>
+              <span
+                aria-hidden="true"
+                class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-100 font-semibold text-brand-700"
+              >
+                {index + 1}
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
+      </Capability>
+      <Capability
+        title="Approvals"
+        description="Keep sensitive actions subject to the workspace’s approval rules."
+        dark
+      >
+        <div aria-hidden="true" class="flex flex-wrap gap-2.5">
+          <span class="rounded-full bg-[linear-gradient(180deg,#fff,var(--color-brand-100))] px-5 py-3 text-[clamp(14px,0.9vw,18px)] leading-none font-semibold tracking-[-0.05em] text-brand-700">
+            Approve
+          </span>
+          <span class="rounded-full border border-white/40 bg-white/10 px-5 py-3 text-[clamp(14px,0.9vw,18px)] leading-none font-semibold tracking-[-0.05em] text-white">
+            Decline
+          </span>
+        </div>
+      </Capability>
+      <Capability
+        title="Shared workspace"
+        description="Work with conversations, tasks and documents in one place."
+        class="md:col-span-2"
+      >
+        <ul aria-label="Workspace views" class="grid grid-cols-3 gap-2.5">
+          {workspaceViews.map((view, index) => (
+            <li
+              class:list={[
+                'min-w-0 rounded-[12px] text-center py-3 font-semibold text-brand-700 sm:px-4',
+                index === 0 ? 'bg-brand-100' : 'bg-[#fafafa]',
+                itemText,
+              ]}
+            >
+              {view}
+            </li>
+          ))}
+        </ul>
+      </Capability>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="garden-connections-title" class="garden-connections bg-[#fafafa] project-section">
+  <div class="project-container">
+    <div class="grid gap-6 lg:grid-cols-2 lg:gap-[clamp(16px,1.15vw,23px)]">
+      <h2 id="garden-connections-title" class="project-title max-w-[640px]">
+        How it connects to Flow’s other work
+      </h2>
+      <p class="project-lead lg:pt-1">
+        Garden equips the people doing the work. Workstream gives tasks and contributions a structure.
+        Research improves the methods, while the fellowship helps people develop and apply their expertise.
+      </p>
+    </div>
+    <ul class="mt-10 grid gap-[clamp(16px,1.15vw,23px)] sm:grid-cols-2 lg:mt-[clamp(48px,4.5vw,90px)] lg:grid-cols-4">
+      {connections.map(({ title, description, href }) => {
+        const Card = href ? 'a' : 'div'
+        return (
+          <li class="min-w-0">
+            <Card
+              href={href ?? undefined}
+              aria-current={href ? undefined : 'page'}
+              class:list={[
+                'block h-full rounded-[22px] border p-[clamp(24px,1.6vw,32px)]',
+                href
+                  ? 'border-[#dcebf3] bg-white transition-colors hover:border-brand-200 hover:bg-brand-100/40'
+                  : 'border-brand-1000 bg-brand-1000 text-white',
+              ]}
+            >
+              <h3 class="project-card-title">{title}</h3>
+              <p
+                class:list={[
+                  'mt-2 text-[clamp(15px,1vw,20px)] leading-[1.4] tracking-[-0.03em]',
+                  href ? 'text-[#4b6069]' : 'text-brand-100',
+                ]}
+              >
+                {description}
+              </p>
+            </Card>
+          </li>
+        )
+      })}
+    </ul>
+  </div>
+</section>

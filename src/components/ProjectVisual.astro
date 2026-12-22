@@ -9,6 +9,8 @@ const { id } = Astro.props
 
 {id === 'garden' ? (
   <Picture
+    class="h-auto max-h-full w-full object-contain"
+    pictureAttributes={{ class: 'grid h-full items-center' }}
     src={garden}
     formats={['avif']}
     fallbackFormat="webp"
@@ -18,57 +20,22 @@ const { id } = Astro.props
   />
 ) : id === 'workstream' ? (
   <div
-    class="workflow"
+    class="grid h-full place-content-center gap-[1em] bg-[radial-gradient(at_15%_0%,#daf7ff,transparent_60%),linear-gradient(120deg,#e6edff,#e7e1ff)] text-[clamp(12px,1.3vw,18px)] font-semibold leading-[normal]"
     role="img"
     aria-label="Workstream progression from a task through submission and review to a contribution record"
   >
-    <span>01 &nbsp; Claim task</span>
-    <span>02 &nbsp; Submit work</span>
-    <span>03 &nbsp; Check and review</span>
-    <span>04 &nbsp; Record contribution</span>
+    {['Claim task', 'Submit work', 'Check and review', 'Record contribution'].map((label, index) => (
+      <span
+        class:list={[
+          'relative rounded-[0.65em] border border-white bg-white/86 px-[1.3em] py-[0.7em]',
+          'shadow-[0_5px_18px_#234a740f]',
+          'last:bg-[#183854] last:text-white not-first:before:absolute not-first:before:top-[calc(-1em-2px)]',
+          'not-first:before:left-1/2 not-first:before:h-[1em] not-first:before:border-l-2',
+          'not-first:before:border-[#5682a7]',
+        ]}
+      >
+        0{index + 1} &nbsp; {label}
+      </span>
+    ))}
   </div>
 ) : null}
-<style>
-  picture {
-    display: grid;
-    height: 100%;
-    align-items: center;
-  }
-  img {
-    width: 100%;
-    height: auto;
-    max-height: 100%;
-    object-fit: contain;
-  }
-  .workflow {
-    display: grid;
-    place-content: center;
-    height: 100%;
-    background:
-      radial-gradient(at 15% 0%, #daf7ff, transparent 60%), linear-gradient(120deg, #e6edff, #e7e1ff);
-    font: 600 clamp(12px, 1.3vw, 18px) var(--font-body);
-  }
-  span {
-    position: relative;
-    padding: 0.7em 1.3em;
-    border: 1px solid #fff;
-    border-radius: 0.65em;
-    background: #ffffffdb;
-    box-shadow: 0 5px 18px #234a740f;
-  }
-  span + span {
-    margin-top: 1em;
-  }
-  span + span::before {
-    content: '';
-    position: absolute;
-    top: calc(-1em - 2px);
-    height: 1em;
-    border-left: 2px solid #5682a7;
-    left: 50%;
-  }
-  span:last-child {
-    background: #183854;
-    color: white;
-  }
-</style>

@@ -1,6 +1,5 @@
 ---
 import Photo from '@/components/Photo.astro'
-import styles from './TeamsBanner.module.css'
 
 const PORTRAITS = [
   'photo-1500648767791-00dcc994a43e.jpg',
@@ -11,27 +10,30 @@ const PORTRAITS = [
 ]
 ---
 
-<section class={styles.banner} aria-labelledby="teams-banner-heading">
-  <div class={styles.inner}>
-    <div class={styles.content}>
-      <p class={styles.eyebrow}>Teams</p>
-      <h2 id="teams-banner-heading" class={styles.title}>
+<section class="bg-subtle border-y border-line overflow-hidden" aria-labelledby="teams-banner-heading">
+  <div class="site-frame grid grid-cols-[minmax(0,680px)_minmax(0,1fr)] min-h-[420px] items-stretch gap-6 max-[981px]:grid-cols-1 max-[981px]:min-h-auto max-[981px]:gap-2">
+    <div class="py-18 flex flex-col justify-center items-start max-w-[420px] max-[981px]:pt-12 max-[981px]:pb-2 max-[981px]:max-w-[640px] max-[769px]:pt-10">
+      <p class="text-sm font-medium leading-5 text-secondary mb-4">Teams</p>
+      <h2
+        id="teams-banner-heading"
+        class="font-display text-[clamp(32px,3.8vw,48px)] leading-[1.18] tracking-[-0.01em] font-medium text-ink mb-4.5"
+      >
         Meet the project teams
       </h2>
-      <p class={styles.text}>
+      <p class="text-base leading-prose text-copy mb-7 max-w-[420px] max-[981px]:max-w-[560px]">
         Meet the people building Garden and Workstream, and find a team to collaborate with.
       </p>
-      <a href="/people/" class={styles.cta}>
+      <a href="/people/" class="primary-link">
         See our teams
       </a>
     </div>
-    <div class={styles.media} aria-hidden="true">
-      <div class={styles.marquee}>
+    <div class="min-w-0 flex items-center overflow-hidden marquee-mask max-[981px]:pb-8" aria-hidden="true">
+      <div class="flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none">
         {[false, true].map((duplicate) => (
-          <div class={styles.track} aria-hidden={duplicate || undefined}>
+          <div class="flex gap-4 pr-4 shrink-0" aria-hidden={duplicate || undefined}>
             {PORTRAITS.map((portrait) => (
-              <div class={styles.tile}>
-                <Photo small sizes="220px" class={styles.image} src={portrait} alt="" />
+              <div class="size-[220px] shrink-0 rounded-md overflow-hidden bg-line-light max-[981px]:size-[180px] max-[769px]:size-[150px] max-[481px]:size-[128px]">
+                <Photo small sizes="220px" class="size-full object-cover block" src={portrait} alt="" />
               </div>
             ))}
           </div>
