@@ -7,28 +7,10 @@ interface Props {
 const { title, description, href } = Astro.props
 ---
 
-<a class="directory" href={href}>
-  <strong>{title} ↗</strong>
-  <span>{description}</span>
+<a
+  class="my-4 grid gap-2 rounded-lg border border-line p-6 no-underline hover:border-link hover:bg-subtle"
+  href={href}
+>
+  <strong class="text-xl leading-prose">{title} ↗</strong>
+  <span class="text-secondary">{description}</span>
 </a>
-<style>
-  .directory {
-    display: grid;
-    gap: var(--space-2);
-    border: 1px solid var(--color-border);
-    padding: var(--space-6);
-    border-radius: var(--radius-lg);
-    margin-block: var(--space-4);
-    text-decoration: none !important;
-  }
-  .directory:hover {
-    border-color: var(--color-link);
-    background: var(--color-bg-alt);
-  }
-  strong {
-    font-size: 1.25rem;
-  }
-  span {
-    color: var(--color-text-secondary);
-  }
-</style>

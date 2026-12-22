@@ -5,111 +5,165 @@ import ArrowUpBold from '@phosphor-icons/core/bold/arrow-up-bold.svg'
 import PaperPlaneRightFill from '@phosphor-icons/core/fill/paper-plane-right-fill.svg'
 import ChatCircleDotsFill from '@phosphor-icons/core/fill/chat-circle-dots-fill.svg'
 import XBold from '@phosphor-icons/core/bold/x-bold.svg'
-import styles from './FlowChatAssistant.module.css'
 import logo from '@/images/logo.svg?url'
 import { FLOW_CHAT_CONFIG } from '@/data/flowChat'
+
+const chatButton =
+  'size-8.5 rounded-[10px] bg-transparent text-secondary inline-flex items-center justify-center cursor-pointer transition-colors hover:bg-[#f5f6f7] hover:text-ink'
+const avatar =
+  'size-7 rounded-full bg-[#edf5f9] text-link inline-flex items-center justify-center text-[11px] font-bold shrink-0 mb-0.5 leading-normal'
+const typingDot =
+  'size-1.5 rounded-full bg-faint animate-typing nth-2:[animation-delay:0.15s] nth-3:[animation-delay:0.3s] motion-reduce:animate-none'
 ---
 
-<flow-chat class={styles.root}>
+<flow-chat class="fixed right-6 bottom-6 z-900 font-body max-[641px]:inset-x-4 max-[641px]:bottom-4 max-[641px]:flex max-[641px]:justify-end max-[641px]:pointer-events-none">
   <section
     id="flow-chat-panel"
     hidden
-    class={styles.panel}
+    class:list={[
+      'absolute right-0 bottom-[calc(100%_+_16px)] w-[min(400px,calc(100vw_-_32px))]',
+      'h-[min(620px,calc(100vh_-_120px))] bg-white border border-ink/6 rounded-3xl shadow-panel flex',
+      'flex-col overflow-hidden origin-bottom-right animate-chat-panel [backdrop-filter:blur(0px)]',
+      'max-[641px]:pointer-events-auto max-[641px]:fixed max-[641px]:inset-x-3 max-[641px]:bottom-22',
+      'max-[641px]:w-auto max-[641px]:h-[min(72vh,720px)] max-[641px]:max-h-[calc(100dvh_-_104px)]',
+      'max-[421px]:inset-x-2 max-[421px]:bottom-21 max-[421px]:h-[min(74vh,700px)]',
+      'max-[421px]:max-h-[calc(100dvh_-_96px)]',
+      'motion-reduce:animate-none',
+    ]}
     aria-label="Flow AI chat"
     role="dialog"
     aria-modal="false"
   >
-    <header class={styles.header}>
-      <div class={styles.headerBrand}>
-        <div class={styles.headerText}>
-          <div class={styles.titleRow}>
-            <span class={styles.titleLogo} aria-hidden="true">
-              <img src={logo} alt="" class={styles.titleLogoImg} />
+    <header class="flex items-start justify-between gap-4 pt-5 pb-4 px-5 bg-white/96 border-b border-b-ink/6 shrink-0 max-[421px]:px-4">
+      <div class="flex items-start gap-3 min-w-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5 mb-[5px]">
+            <span
+              class="size-6 inline-flex items-center justify-center shrink-0 overflow-hidden rounded-[6px]"
+              aria-hidden="true"
+            >
+              <img src={logo} alt="" class="size-5 block object-cover object-[left_center]" />
             </span>
-            <h2 class={styles.title}>{FLOW_CHAT_CONFIG.name}</h2>
-            <span data-mode class={styles.modeBadge}>
+            <h2 class="font-display text-lg leading-[1.2] font-medium text-ink tracking-[-0.01em]">
+              {FLOW_CHAT_CONFIG.name}
+            </h2>
+            <span
+              data-mode
+              class="inline-flex items-center py-1 px-2 rounded-full bg-[#f3f5f6] text-secondary text-[10px] font-semibold leading-none tracking-[0.04em] uppercase whitespace-nowrap"
+            >
               {FLOW_CHAT_CONFIG.mode}
             </span>
           </div>
-          <p class={styles.status}>
-            <span class={styles.statusDot} aria-hidden="true" />
+          <p class="flex items-center gap-2 text-xs leading-[1.4] text-secondary pl-8.5">
+            <span
+              class="size-1.5 rounded-full bg-[#34a853] shadow-[0_0_0_3px_rgba(52,168,83,0.1)] shrink-0"
+              aria-hidden="true"
+            />
             {FLOW_CHAT_CONFIG.status}
           </p>
         </div>
       </div>
-      <div class={styles.headerActions}>
-        <button
-          type="button"
-          class={styles.iconButton}
-          data-reset
-          hidden
-          aria-label="Start a new conversation"
-        >
+      <div class="inline-flex items-center gap-0.5 -mt-1 -mr-1.5">
+        <button type="button" class={chatButton} data-reset hidden aria-label="Start a new conversation">
           <Plus width={18} height={18} aria-hidden="true" />
         </button>
-        <button data-close type="button" class={styles.iconButton} aria-label="Close chat">
+        <button data-close type="button" class={chatButton} aria-label="Close chat">
           <X width={18} height={18} aria-hidden="true" />
         </button>
       </div>
     </header>
     <div
-      class={styles.messages}
+      class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden pt-5 pb-4 px-5 bg-[#fbfbfa] max-[421px]:px-4"
       tabindex="0"
       role="region"
       aria-label="Conversation"
       data-messages
       aria-live="polite"
     >
-      <div data-welcome class={styles.welcome}>
-        <p class={styles.welcomeEyebrow}>Flow Research</p>
-        <h3 class={styles.welcomeHeadline}>{FLOW_CHAT_CONFIG.welcomeHeadline}</h3>
-        <p class={styles.welcomeText}>{FLOW_CHAT_CONFIG.welcomeText}</p>
-        <div class={styles.prompts} aria-label="Suggested questions">
+      <div data-welcome class="pt-2.5 pb-1.5">
+        <p class="mb-4 text-[11px] font-semibold leading-[1.3] tracking-[0.08em] uppercase text-secondary">
+          Flow Research
+        </p>
+        <h3 class="mb-3 font-display text-3xl leading-[1.12] tracking-[-0.025em] font-medium text-ink max-w-[300px] max-[641px]:text-[28px]">
+          {FLOW_CHAT_CONFIG.welcomeHeadline}
+        </h3>
+        <p class="mb-6 text-sm leading-prose text-secondary max-w-[320px]">{FLOW_CHAT_CONFIG.welcomeText}</p>
+        <div class="flex flex-col gap-2" aria-label="Suggested questions">
           {FLOW_CHAT_CONFIG.starterPrompts.map((item) => (
-            <button data-prompt={item.prompt} type="button" class={styles.prompt}>
-              <span class={styles.promptLabel}>{item.label}</span>
-              <span class={styles.promptText}>{item.prompt}</span>
-              <ArrowUpBold width={14} height={14} class={styles.promptIcon} aria-hidden="true" />
+            <button
+              data-prompt={item.prompt}
+              type="button"
+              class:list={[
+                'group/prompt w-full text-left py-3.5 pl-4 pr-10.5 bg-white border border-ink/8 rounded-[14px]',
+                'cursor-pointer relative transition ease-[ease]',
+                'hover:bg-[#fcfcfc] hover:border-focus/22 hover:shadow-[0_6px_16px_rgba(32,33,36,0.04)]',
+                'hover:-translate-y-px',
+              ]}
+            >
+              <span class="block mb-1 text-[11px] font-semibold leading-[1.3] tracking-[0.01em] text-link">
+                {item.label}
+              </span>
+              <span class="block text-[13px] leading-[1.55] text-copy pr-1">{item.prompt}</span>
+              <ArrowUpBold
+                width={14}
+                height={14}
+                class="absolute right-3.5 top-1/2 transform-[translateY(-50%)_rotate(45deg)] text-faint transition ease-[ease] group-hover/prompt:text-link group-hover/prompt:transform-[translate(2px,calc(-50%_-_2px))_rotate(45deg)]"
+                aria-hidden="true"
+              />
             </button>
           ))}
         </div>
       </div>
       <div data-history></div>
       <div
-        class={`${styles.messageRow} ${styles.messageRowAssistant}`}
+        class="flex items-end gap-2.5 mb-4.5 last:mb-0 justify-start"
         data-typing
         hidden
         aria-label="Flow AI is typing"
       >
-        <div class={styles.avatar} aria-hidden="true">
+        <div class={avatar} aria-hidden="true">
           F
         </div>
-        <div class={`${styles.bubble} ${styles.bubbleAssistant} ${styles.typingBubble}`}>
-          <span class={styles.typingDot} />
-          <span class={styles.typingDot} />
-          <span class={styles.typingDot} />
+        <div class="max-w-[min(84%,302px)] rounded-[18px] max-[421px]:max-w-[88%] bg-white text-ink border border-ink/7 rounded-bl-[6px] shadow-[0_1px_2px_rgba(32,33,36,0.03)] [&_a]:text-link inline-flex items-center gap-[5px] min-w-16 py-3.5 px-4">
+          <span class={typingDot} />
+          <span class={typingDot} />
+          <span class={typingDot} />
         </div>
       </div>
-      <p class={styles.error} role="status" hidden></p>
+      <p
+        class="mt-3.5 py-3 px-3.5 bg-[#fdf4f3] border border-[#f4d7d5] rounded-lg text-[#b3261e] text-[13px] leading-normal"
+        role="status"
+        hidden
+      ></p>
     </div>
-    <form class={styles.composer}>
-      <label class={styles.srOnly} for="flow-chat-input">
+    <form class="pt-3.5 pb-4 px-4 bg-white border-t border-t-ink/6 shrink-0">
+      <label class="sr-only" for="flow-chat-input">
         Ask Flow AI a question
       </label>
-      <div class={styles.composerShell}>
+      <div class="flex items-end gap-2.5 py-1.5 pl-4 pr-1.5 bg-panel border border-transparent rounded-[20px] transition ease-[ease] focus-within:border-focus/28 focus-within:shadow-[0_0_0_4px_rgba(22,133,184,0.06)] focus-within:bg-white">
         <textarea
           id="flow-chat-input"
-          class={styles.input}
+          class="flex-1 min-w-0 min-h-6 max-h-[132px] py-[9px] px-0 bg-transparent text-ink font-body text-sm leading-[1.55] resize-none placeholder:text-secondary"
           rows={1}
           maxlength="1000"
           placeholder={FLOW_CHAT_CONFIG.placeholder}
           aria-label="Message Flow AI"
         />
-        <button type="submit" class={styles.sendButton} aria-label="Send message" disabled>
+        <button
+          type="submit"
+          class:list={[
+            'size-9 rounded-full bg-link text-white inline-flex items-center justify-center cursor-pointer',
+            'shrink-0 transition ease-[ease] shadow-[0_2px_8px_rgba(22,133,184,0.2)]',
+            'enabled:hover:-translate-y-px enabled:hover:shadow-[0_4px_12px_rgba(22,133,184,0.26)]',
+            'disabled:bg-divider disabled:text-faint disabled:cursor-default disabled:shadow-none',
+          ]}
+          aria-label="Send message"
+          disabled
+        >
           <PaperPlaneRightFill width={18} height={18} aria-hidden="true" />
         </button>
       </div>
-      <p class={styles.composerNote}>
+      <p class="mt-2.5 mx-1 text-[11px] leading-normal text-secondary">
         Answers use site content and on-device AI when available. Check the linked sources.
       </p>
     </form>
@@ -117,17 +171,43 @@ import { FLOW_CHAT_CONFIG } from '@/data/flowChat'
 
   <button
     type="button"
-    class={styles.launcher}
+    class:list={[
+      'group/launcher size-15 relative rounded-full bg-link text-white inline-flex items-center',
+      'justify-center cursor-pointer shadow-launcher transition duration-220 ease-[ease] ml-auto',
+      'hover:transform-[translateY(-2px)_scale(1.02)] hover:shadow-launcher-hover',
+      'active:transform-[translateY(0)_scale(0.98)] motion-safe:has-[[data-tooltip]]:animate-launcher',
+      'max-[641px]:pointer-events-auto',
+    ]}
     data-launcher
     aria-label="Open Flow AI chat"
     aria-expanded="false"
     aria-controls="flow-chat-panel"
   >
-    <span class={styles.launcherIcon} aria-hidden="true">
-      <ChatCircleDotsFill width={26} height={26} class={styles.launcherChatIcon} aria-hidden="true" />
-      <XBold width={24} height={24} class={styles.launcherCloseIcon} aria-hidden="true" />
+    <span class="size-6.5 relative block" aria-hidden="true">
+      <ChatCircleDotsFill
+        width={26}
+        height={26}
+        class="absolute inset-0 transition duration-220 ease-[ease] opacity-100 transform-[scale(1)_rotate(0deg)] group-aria-expanded/launcher:opacity-0 group-aria-expanded/launcher:transform-[scale(0.72)_rotate(90deg)]"
+        aria-hidden="true"
+      />
+      <XBold
+        width={24}
+        height={24}
+        class="absolute inset-0 transition duration-220 ease-[ease] opacity-0 transform-[scale(0.72)_rotate(-90deg)] group-aria-expanded/launcher:opacity-100 group-aria-expanded/launcher:transform-[scale(1)_rotate(0deg)]"
+        aria-hidden="true"
+      />
     </span>
-    <span data-tooltip class={styles.launcherTooltip} aria-hidden="true">
+    <span
+      data-tooltip
+      class:list={[
+        'absolute right-[calc(100%_+_14px)] top-1/2 -translate-y-1/2 bg-ink text-white text-[13px] font-medium',
+        'leading-none py-2.5 px-3 rounded-md whitespace-nowrap shadow-[0_8px_18px_rgba(32,33,36,0.18)]',
+        'pointer-events-none after:size-2 after:absolute after:-right-1 after:top-1/2 after:bg-ink',
+        'after:transform-[translateY(-50%)_rotate(45deg)]',
+        'max-[641px]:hidden',
+      ]}
+      aria-hidden="true"
+    >
       Open Flow AI chat
     </span>
   </button>
@@ -135,16 +215,34 @@ import { FLOW_CHAT_CONFIG } from '@/data/flowChat'
   {(['user', 'assistant'] as const).map((role) => (
     <template data-role={role}>
       <div
-        class:list={[styles.messageRow, role === 'user' ? styles.messageRowUser : styles.messageRowAssistant]}
+        class:list={[
+          'flex items-end gap-2.5 mb-4.5 last:mb-0',
+          role === 'user' ? 'justify-end' : 'justify-start',
+        ]}
       >
         {role === 'assistant' && (
-          <div class={styles.avatar} aria-hidden="true">
+          <div class={avatar} aria-hidden="true">
             F
           </div>
         )}
-        <div class:list={[styles.bubble, role === 'user' ? styles.bubbleUser : styles.bubbleAssistant]}>
-          <div class={styles.bubbleText} data-text></div>
-          <span class={styles.messageMeta}>
+        <div
+          class:list={[
+            'max-w-[min(84%,302px)] py-3 px-3.5 rounded-[18px] max-[421px]:max-w-[88%]',
+            role === 'user'
+              ? 'bg-link text-white rounded-br-[6px] shadow-[0_2px_8px_rgba(22,133,184,0.16)]'
+              : 'bg-white text-ink border border-ink/7 rounded-bl-[6px] shadow-[0_1px_2px_rgba(32,33,36,0.03)] [&_a]:text-link',
+          ]}
+        >
+          <div
+            class="text-sm leading-[1.7] [&_p+p]:mt-2.5 [&_a]:underline [&_a]:underline-offset-2"
+            data-text
+          ></div>
+          <span
+            class:list={[
+              'block mt-2 text-[10px] leading-[1.3] tracking-[0.01em]',
+              role === 'assistant' && 'text-secondary',
+            ]}
+          >
             {role === 'user' ? 'You' : FLOW_CHAT_CONFIG.name} · <time></time>
           </span>
         </div>

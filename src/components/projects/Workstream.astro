@@ -1,0 +1,259 @@
+---
+const stages = [
+  {
+    title: 'The task is defined',
+    steps: [
+      { text: 'Agree which papers and methods the comparison covers.', day: 'Monday' },
+      { text: 'Set the expected output, evidence requirements and review criteria.', day: 'Monday' },
+    ],
+  },
+  {
+    title: 'People take responsibility',
+    steps: [
+      { text: 'A contributor prepares the comparison using permitted tools.', day: 'Monday' },
+      { text: 'An authorised reviewer is identified to examine the result.', day: 'Tuesday' },
+    ],
+  },
+  {
+    title: 'The work is submitted',
+    steps: [{ text: 'Submit the comparison with source links and supporting notes.', day: 'Wednesday' }],
+  },
+  {
+    title: 'The result is assessed',
+    steps: [
+      { text: 'Check the submission against the agreed requirements.', day: 'Thursday' },
+      { text: 'Request a revision when the evidence or reasoning needs work.', day: 'Thursday' },
+      { text: 'Record the accepted contribution under the project’s rules.', day: 'Friday' },
+    ],
+  },
+]
+const records = [
+  { work: 'Read the five papers', status: 'Accepted', points: 40 },
+  { work: 'Check the citations', status: 'Accepted', points: 25 },
+  { work: 'Draft the summary', status: 'Revision needed', points: null },
+  { work: 'Review a pull request', status: 'Accepted', points: 30 },
+  { work: 'Write the setup guide', status: 'Accepted', points: 20 },
+]
+---
+
+<section aria-labelledby="workstream-process-title" class="workstream-process bg-[#fafafa] project-section">
+  <div class="project-container grid gap-9 lg:grid-cols-[minmax(0,660fr)_minmax(0,978fr)] lg:gap-[clamp(32px,3.1vw,62px)]">
+    <div>
+      <h2 id="workstream-process-title" class="project-title">
+        Follow a task through the process
+      </h2>
+      <p class="mt-6 max-w-[600px] project-lead">
+        A research comparison shows how the intended workflow connects requirements, responsibility, evidence
+        and assessment.
+      </p>
+      <p class="mt-6 text-[clamp(14px,0.9vw,18px)] leading-[1.5] tracking-[-0.03em] text-brand-700">
+        Illustrative workflow. This is not a live project record.
+      </p>
+    </div>
+    <article
+      aria-labelledby="comparison-title"
+      class="min-w-0 overflow-hidden rounded-[22px] border border-navigation-border bg-white"
+    >
+      <header class="flex flex-wrap items-center justify-between gap-4 border-b border-navigation-border px-5 py-6 lg:px-[clamp(24px,1.7vw,34px)] lg:py-8">
+        <h2
+          id="comparison-title"
+          class="text-[clamp(22px,1.6vw,32px)] font-semibold leading-[1.2] tracking-[-0.04em]"
+        >
+          Compare data-selection methods
+        </h2>
+        <span class="inline-flex max-w-full rounded-full bg-brand-100 px-4 py-1 font-code text-[clamp(11px,0.7vw,14px)] font-normal leading-[1.4] text-brand-900 uppercase">
+          Completed
+        </span>
+      </header>
+      {stages.map(({ title, steps }) => (
+        <section
+          aria-label={title}
+          class="border-b border-navigation-border px-5 py-6 last:border-0 lg:px-[clamp(24px,1.7vw,34px)]"
+        >
+          <h3 class="text-[clamp(12px,0.8vw,16px)] font-semibold tracking-[0.08em] text-brand-700 uppercase">
+            {title}
+          </h3>
+          <ul class="mt-4 space-y-6">
+            {steps.map(({ text, day }) => (
+              <li class="grid grid-cols-[20px_minmax(0,1fr)] items-start gap-x-3 gap-y-1 text-[clamp(15px,1vw,20px)] leading-[1.5] tracking-[-0.03em] sm:grid-cols-[20px_minmax(0,1fr)_auto] lg:gap-x-5">
+                <img
+                  src="/images/workstream/done.svg"
+                  alt=""
+                  width="20"
+                  height="20"
+                  class="mt-1 size-4 shrink-0 lg:size-5"
+                />
+                <span>{text}</span>
+                <span class="col-start-2 text-[clamp(14px,0.9vw,18px)] text-[#606060] sm:col-start-auto">
+                  {day}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="workstream-evidence-title" class="workstream-evidence project-section">
+  <div class="project-container">
+    <div class="grid gap-6 lg:grid-cols-2 lg:gap-[34px]">
+      <h2 id="workstream-evidence-title" class="max-w-[760px] project-title">
+        Keep the evidence behind the decision.
+      </h2>
+      <p class="project-lead">
+        A contribution record should make the outcome understandable: what was submitted, who contributed and
+        how the result was assessed. Access follows the project’s permissions.
+      </p>
+    </div>
+    <div class="mt-10 overflow-hidden rounded-[22px] border border-navigation-border lg:mt-[72px]">
+      <table class="block w-full border-collapse text-left lg:table">
+        <caption class="sr-only">Illustrative contribution records and assessment outcomes</caption>
+        <thead class="sr-only bg-[#fafafa] lg:not-sr-only lg:table-header-group">
+          <tr>
+            {['Work', 'Done by', 'Reviewed by', 'Status', 'Points'].map((title) => (
+              <th
+                scope="col"
+                class="px-5 py-4 text-[clamp(12px,0.8vw,16px)] font-semibold tracking-[0.08em] text-brand-700 uppercase lg:px-[clamp(20px,2vw,40px)]"
+              >
+                {title}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="block lg:table-row-group">
+          {records.map(({ work, status, points }) => (
+            <tr class="grid grid-cols-2 gap-x-3 gap-y-4 border-t border-navigation-border p-5 lg:table-row lg:p-0">
+              <th
+                scope="row"
+                class="col-span-2 text-[clamp(16px,1vw,20px)] font-semibold leading-[1.4] tracking-[-0.04em] lg:w-[46.6%] lg:py-[clamp(16px,1.2vw,24px)] lg:px-[clamp(20px,2vw,40px)]"
+              >
+                {work}
+              </th>
+              {['Contributor', 'Reviewer'].map((value, index) => (
+                <td class="text-[clamp(16px,1vw,20px)] leading-[1.4] tracking-[-0.03em] lg:py-[clamp(16px,1.2vw,24px)] lg:px-[clamp(20px,2vw,40px)]">
+                  <span
+                    class="mb-1 block text-xs font-semibold tracking-[0.06em] text-brand-700 uppercase lg:hidden"
+                    aria-hidden="true"
+                  >
+                    {index === 0 ? 'Done by' : 'Reviewed by'}
+                  </span>
+                  {value}
+                </td>
+              ))}
+              <td class="lg:py-[clamp(16px,1.2vw,24px)] lg:px-[clamp(20px,2vw,40px)]">
+                <span
+                  class="mb-1 block text-xs font-semibold tracking-[0.06em] text-brand-700 uppercase lg:hidden"
+                  aria-hidden="true"
+                >
+                  Status
+                </span>
+                <span class="inline-flex max-w-full rounded-full bg-brand-100 px-4 py-1 font-code text-[clamp(11px,0.7vw,14px)] font-normal leading-[1.4] text-brand-900 uppercase">
+                  {status}
+                </span>
+              </td>
+              <td class="text-[clamp(16px,1vw,20px)] leading-[1.4] lg:py-[clamp(16px,1.2vw,24px)] lg:px-[clamp(20px,2vw,40px)] font-code">
+                <span
+                  class="mb-1 block font-body text-xs font-semibold tracking-[0.06em] text-brand-700 uppercase lg:hidden"
+                  aria-hidden="true"
+                >
+                  Points
+                </span>
+                {points ?? '–'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-[clamp(14px,0.9vw,18px)] text-brand-700">Illustrative entries.</p>
+  </div>
+</section>
+
+<section
+  aria-labelledby="workstream-recognition-title"
+  class="workstream-recognition bg-brand-1000 project-section text-white"
+>
+  <div class="project-container">
+    <p class="text-[clamp(12px,0.8vw,16px)] font-semibold tracking-[0.08em] text-brand-200 uppercase">
+      Recognition and value
+    </p>
+    <h2
+      id="workstream-recognition-title"
+      class="mt-6 max-w-[1200px] lg:max-w-[min(60vw,1200px)] font-cabinet text-[clamp(40px,4.2vw,84px)] font-medium leading-[1.06] tracking-[-0.04em]"
+    >
+      Points are our way of making contribution visible.
+    </h2>
+    <div class="mt-12 grid gap-10 md:grid-cols-2 md:gap-[34px] lg:mt-[88px]">
+      {[
+        {
+          title: 'What you get',
+          items: [
+            'Points for accepted contributions',
+            'A public record of your work',
+            'Reputation across the community',
+          ],
+        },
+        { title: 'What points are not', items: ['A current dollar value', 'A guaranteed reward'] },
+      ].map(({ title, items }, index) => (
+        <div>
+          <h3 class="mb-4 text-[clamp(22px,1.6vw,32px)] font-semibold leading-[1.3] tracking-[-0.04em]">
+            {title}
+          </h3>
+          <ul>
+            {items.map((item) => (
+              <li class="border-t border-brand-200/20 py-5 text-[clamp(18px,1.3vw,26px)] leading-[1.35] tracking-[-0.04em]">
+                {index === 1 ? <span class="text-brand-100">{item}</span> : item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="workstream-availability-title" class="workstream-availability project-section">
+  <div class="project-container grid gap-9 lg:grid-cols-[minmax(0,660fr)_minmax(0,978fr)] lg:gap-[clamp(32px,3.1vw,62px)]">
+    <h2 id="workstream-availability-title" class="project-title">
+      Available today
+    </h2>
+    <div class="grid gap-8 md:grid-cols-2 md:gap-11">
+      {[
+        { title: 'Available now', items: ['Source code and documentation', 'Supported test workflows'] },
+        {
+          title: 'Being built',
+          items: ['Live human review', 'The complete hosted project journey', 'Payment delivery'],
+        },
+      ].map(({ title, items }, index) => (
+        <div>
+          <h3 class="mb-4 text-[clamp(12px,0.8vw,16px)] font-semibold tracking-[0.08em] text-brand-700 uppercase">
+            {title}
+          </h3>
+          <ul>
+            {items.map((item) => (
+              <li class="flex items-start gap-4 border-t border-navigation-border py-4 text-[clamp(18px,1.2vw,24px)] leading-[1.3] tracking-[-0.04em] last:border-b">
+                {index === 0 ? (
+                  <img
+                    src="/images/workstream/done.svg"
+                    alt=""
+                    width="20"
+                    height="20"
+                    class="mt-1 size-4 shrink-0 lg:size-5"
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    class="mt-1 size-4 shrink-0 rounded-full border-2 border-dotted border-brand lg:size-5"
+                  />
+                )}
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

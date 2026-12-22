@@ -1,0 +1,96 @@
+---
+import ArrowUp from '@phosphor-icons/core/regular/arrow-up.svg'
+import Check from '@phosphor-icons/core/regular/check.svg'
+---
+
+<div
+  class="garden-workspace relative isolate mt-10 overflow-hidden rounded-3xl bg-brand-1000 px-4 pt-8 [container-type:inline-size] sm:px-0 sm:pt-0 lg:mt-14"
+  role="img"
+  aria-label="Illustration of Garden comparing research papers, preparing a sourced draft, and asking a person how to handle a source that needs attention."
+>
+  <img
+    src="/images/garden/workspace-background.jpg"
+    alt=""
+    width={2000}
+    height={760}
+    fetchpriority="high"
+    class="absolute inset-0 -z-20 size-full object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-brand-1000/55" />
+  <div
+    aria-hidden="true"
+    class="flex overflow-hidden rounded-t-2xl border border-navigation-border bg-white text-[13px] leading-[1.45] tracking-[-0.02em] shadow-[0_24px_48px_rgba(6,31,42,0.28)] sm:mx-auto sm:mt-[5.229%] sm:min-h-[47.059cqw] sm:w-[84.968%] sm:rounded-2xl sm:text-[1.144cqw]"
+  >
+    <div class="hidden w-[17.692%] shrink-0 flex-col gap-[0.143em] border-r border-navigation-border bg-[#fafafa] px-[0.857em] py-[1em] sm:flex">
+      <div class="flex items-center gap-[0.571em] px-[0.714em] pt-[0.143em] pb-[1em] font-semibold tracking-[-0.03em]">
+        <img src="/images/garden/mark.svg" alt="" class="w-[1.857em]" />
+        Garden
+      </div>
+      {['Agent', 'Tasks', 'Skills', 'Workflows', 'Approvals', 'Tools'].map((label, index) => (
+        <div
+          class={
+            index === 0
+              ? 'rounded-[0.615em] bg-brand-100 px-[0.769em] py-[0.538em] text-[0.929em] font-semibold text-brand-800'
+              : 'px-[0.769em] py-[0.538em] text-[0.929em] font-medium text-navigation-foreground'
+          }
+        >
+          {label}
+        </div>
+      ))}
+    </div>
+    <div class="flex min-w-0 flex-1 flex-col">
+      <div class="border-b border-navigation-border px-[1.714em] py-[1em] font-semibold tracking-[-0.03em]">
+        Comparing data-selection methods
+      </div>
+      <div class="flex min-h-0 flex-1 flex-col justify-between px-[1.714em] py-[1.429em]">
+        <div class="flex flex-col gap-[1em]">
+          <div class="flex justify-end">
+            <p class="w-[85%] rounded-[0.857em] bg-brand-100 px-[1em] py-[0.786em] sm:w-[54.6%]">
+              Compare how these papers select useful local data.
+            </p>
+          </div>
+          <div class="flex items-start gap-[0.714em]">
+            <span class="mt-[0.1em] size-[1.714em] shrink-0 rounded-full bg-brand" />
+            <p>Here is a draft comparison. Check each claim against its source.</p>
+          </div>
+          <div class="space-y-[0.615em] pl-[2.615em] text-[0.929em]">
+            {['Read the selected papers', 'Compare the methods', 'Prepare a sourced draft'].map((step) => (
+              <div class="flex items-center gap-[0.615em]">
+                <Check class="size-[1.231em] shrink-0 text-brand" fill="currentColor" />
+                {step}
+              </div>
+            ))}
+          </div>
+          <div class="flex flex-col gap-[0.429em] rounded-[0.714em] border border-navigation-border p-[1em]">
+            <p class="font-semibold tracking-[-0.03em]">Comparison draft</p>
+            <p class="text-[0.929em] leading-[1.5] text-black/70">
+              Usefulness depends on the task, the state of the model and the resources available, so no single
+              rule decides which data is worth using.
+            </p>
+          </div>
+          <div class="flex flex-col gap-[0.286em] rounded-[0.714em] bg-brand-1000 p-[1em] text-white">
+            <p class="font-semibold tracking-[-0.03em]">A source needs attention</p>
+            <p class="text-[0.929em] leading-[1.5] text-brand-100">
+              Data usefulness can change with the task, the model and the resources available. This draft
+              compares the approaches and notes their limitations.
+            </p>
+            <div class="flex flex-wrap gap-[0.667em] pt-[0.5em] text-[0.857em] font-semibold tracking-[-0.06em]">
+              <span class="rounded-3xl border border-brand-100 bg-white bg-[linear-gradient(181.47deg,rgba(255,255,255,0.12)_9.29%,rgba(50,149,188,0.24)_99.36%)] px-[1em] py-[0.667em] text-brand-700">
+                Leave it out
+              </span>
+              <span class="rounded-3xl border border-white/40 bg-white/10 px-[1em] py-[0.667em]">
+                Add a copy
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-[1.5em] flex items-center justify-between rounded-[0.769em] border border-navigation-border px-[0.923em] py-[0.769em] text-[0.929em] text-black/70 sm:mt-[0.5em]">
+          Ask your agent
+          <span class="flex size-[1.692em] items-center justify-center rounded-full bg-brand text-white">
+            <ArrowUp fill="currentColor" class="size-[1.1em]" />
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

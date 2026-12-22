@@ -1,0 +1,97 @@
+---
+const openingStages = [
+  { title: 'Define', description: 'Agree the requirements and terms.' },
+  { title: 'Assign', description: 'Give an authorised contributor a clear task.' },
+  { title: 'Submit', description: 'Preserve the work and its evidence.' },
+  { title: 'Assess', description: 'Check the result against the agreed criteria.' },
+  { title: 'Record', description: 'Keep the decision and the contribution.' },
+]
+---
+
+<div class="mt-14 grid gap-5 pb-8 lg:mt-[88px] lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-8">
+  <h2 class="text-[28px] font-medium leading-[1.02] tracking-[-0.04em] lg:text-[32px]">
+    How the work fits together
+  </h2>
+  <p class="text-[16px] leading-[1.6] tracking-[-0.04em] text-brand-100">
+    The intended process starts with an agreed task and ends with a recorded outcome. People and agents can
+    contribute, while project rules define what evidence is needed and how the result is assessed.
+  </p>
+</div>
+<p id="workstream-diagram-help" class="text-sm text-brand-200 min-[1440px]:hidden">
+  Scroll the diagram to explore the full flow.
+</p>
+<div
+  role="region"
+  aria-label="Task flow diagram"
+  aria-describedby="workstream-diagram-help"
+  tabindex={0}
+  class="workstream-diagram overflow-x-auto rounded-md focus-visible:outline-2 focus-visible:outline-brand-200"
+>
+  <div
+    class="relative h-[340px] w-[1224px]"
+    role="img"
+    aria-label="A task branches to a person, an AI agent, and a reviewer. Each path is checked, converges as assessed work, and becomes a recorded outcome."
+  >
+    <img
+      src="/images/workstream/stream-upper.svg"
+      alt=""
+      class="absolute left-[122px] top-[59px] max-w-none"
+    />
+    <img
+      src="/images/workstream/stream-middle.svg"
+      alt=""
+      class="absolute left-[122px] top-[169px] max-w-none"
+    />
+    <img
+      src="/images/workstream/stream-lower.svg"
+      alt=""
+      class="absolute left-[122px] top-[169px] max-w-none"
+    />
+    <img src="/images/workstream/stream-entry.svg" alt="" class="absolute left-0 top-[169px] max-w-none" />
+    <img
+      src="/images/workstream/stream-exit.svg"
+      alt=""
+      class="absolute left-[857px] top-[169px] max-w-none"
+    />
+    {[
+      { label: 'Task', position: 'left-[90.5px] top-[152px]' },
+      { label: 'Person', position: 'left-[327px] top-[42px]' },
+      { label: 'AI agent', position: 'left-[287.5px] top-[152px]' },
+      { label: 'Reviewer', position: 'left-[327px] top-[262px]' },
+      { label: 'Assessed work', position: 'left-[788.5px] top-[152px]' },
+    ].map(({ label, position }) => (
+      <span
+        class:list={[
+          position,
+          'absolute flex h-9 items-center rounded-full border border-brand-200/45 bg-brand-1000/85 px-3.5 text-[15px] leading-[normal]',
+        ]}
+      >
+        {label}
+      </span>
+    ))}
+    <span class="absolute top-[152px] left-[1052px] flex h-9 items-center rounded-full border border-brand bg-brand px-3.5 text-[15px] font-semibold leading-[normal] text-brand-1000">
+      Recorded
+    </span>
+    {['top-[44px]', 'top-[154px]', 'top-[264px]'].map((top) => (
+      <span
+        class:list={[
+          top,
+          'absolute left-[596px] flex size-8 items-center justify-center rounded-full bg-white',
+        ]}
+      >
+        <img src="/images/workstream/done.svg" alt="" />
+      </span>
+    ))}
+  </div>
+</div>
+<ol class="mt-6 grid gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
+  {openingStages.map(({ title, description }, index) => (
+    <li class="border-t border-brand-200/20 pt-4 pr-5">
+      <p class="text-sm font-semibold tracking-[0.06em] text-brand-200">
+        {String(index + 1).padStart(2, '0')}
+      </p>
+      <h3 class="mt-1.5 text-[22px] font-semibold leading-[1.3] tracking-[-0.04em]">{title}</h3>
+      <p class="mt-1.5 text-[15px] leading-[1.4] tracking-[-0.04em] text-brand-100">{description}</p>
+    </li>
+  ))}
+</ol>

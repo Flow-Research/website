@@ -19,9 +19,22 @@ for static sections and native HTML controls such as `<details>` for accordions.
 Use TypeScript for browser interactions and import individual SVGs from
 `@phosphor-icons/core` in Astro components.
 
-Imports starting with `@/` resolve to `src/`. Shared design tokens live in
-`src/styles/variables.css`. Use the detail layout for pages with a heading,
-introduction and body. Use the directory card for lists of related pages.
+Imports starting with `@/` resolve to `src/`. Use the detail layout for pages
+with a heading, introduction and body. Use the directory card for lists of
+related pages.
+
+## Styling
+
+Use Tailwind CSS v4 utilities in Astro templates. Keep complete class names
+in the source so Tailwind can find them. Use `class:list` for conditional
+styles. For instance, `class:list={['grid', wide && 'col-span-full']}` adds
+the column span only when the item is wide.
+
+The shared layout loads `src/styles/global.css`. It imports the theme and
+defines the site's base styles and shared utilities. Edit shared colors, fonts
+and transitions in `src/styles/variables.css`. Use `site-frame` for
+the standard responsive page width. Gradients and animations live in
+`src/styles/effects.css`.
 
 ## Content
 

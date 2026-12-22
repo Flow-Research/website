@@ -1,0 +1,195 @@
+@utility closing-cta-scrim {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(16, 24, 32, 0.18) 0%,
+      rgba(16, 24, 32, 0.18) 30%,
+      rgba(16, 24, 32, 0.52) 100%
+    ),
+    linear-gradient(90deg, rgba(16, 24, 32, 0.12) 0%, rgba(16, 24, 32, 0) 50%, rgba(16, 24, 32, 0.12) 100%);
+}
+
+@utility shadow-launcher {
+  box-shadow:
+    0 10px 28px rgba(22, 133, 184, 0.28),
+    0 4px 10px rgba(32, 33, 36, 0.14);
+}
+
+@utility shadow-launcher-hover {
+  box-shadow:
+    0 14px 34px rgba(22, 133, 184, 0.32),
+    0 6px 14px rgba(32, 33, 36, 0.16);
+}
+
+@utility shadow-panel {
+  box-shadow:
+    0 24px 60px rgba(32, 33, 36, 0.12),
+    0 6px 18px rgba(32, 33, 36, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+}
+
+@utility footer-wordmark {
+  background-image: linear-gradient(180deg, #ffffff 0%, #d9dee3 22%, #aeb8c2 48%, #f1f3f5 68%, #aeb8c2 100%);
+}
+
+@utility shadow-mega-panel {
+  box-shadow:
+    0 16px 50px rgba(32, 33, 36, 0.08),
+    0 2px 8px rgba(32, 33, 36, 0.04);
+}
+
+@utility featured-surface {
+  background-image: linear-gradient(180deg, rgba(246, 248, 250, 0.9) 0%, rgba(241, 245, 248, 0.72) 100%);
+}
+
+@utility hero-glow-left {
+  background-image:
+    radial-gradient(circle at 30% 30%, rgba(174, 216, 255, 0.95) 0%, rgba(174, 216, 255, 0) 62%),
+    radial-gradient(circle at 70% 65%, rgba(255, 210, 170, 0.85) 0%, rgba(255, 210, 170, 0) 58%),
+    radial-gradient(circle at 50% 50%, rgba(210, 190, 255, 0.65) 0%, rgba(210, 190, 255, 0) 68%);
+}
+
+@utility hero-glow-right {
+  background-image:
+    radial-gradient(circle at 35% 35%, rgba(190, 240, 225, 0.9) 0%, rgba(190, 240, 225, 0) 60%),
+    radial-gradient(circle at 70% 60%, rgba(255, 190, 210, 0.72) 0%, rgba(255, 190, 210, 0) 58%),
+    radial-gradient(circle at 50% 50%, rgba(170, 205, 255, 0.6) 0%, rgba(170, 205, 255, 0) 70%);
+}
+
+@utility shadow-card-hover {
+  box-shadow:
+    0 8px 24px rgba(32, 33, 36, 0.06),
+    0 2px 6px rgba(32, 33, 36, 0.04);
+}
+
+@utility conference-overlay {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7, 6, 20, 0.88) 0%,
+      rgba(7, 6, 20, 0.62) 34%,
+      rgba(7, 6, 20, 0.18) 63%,
+      rgba(7, 6, 20, 0.05) 100%
+    ),
+    linear-gradient(180deg, rgba(7, 6, 20, 0.45) 0%, rgba(7, 6, 20, 0.08) 42%, rgba(7, 6, 20, 0.55) 100%);
+}
+
+@utility conference-overlay-compact {
+  background-image:
+    linear-gradient(90deg, rgba(7, 6, 20, 0.85) 0%, rgba(7, 6, 20, 0.45) 70%, rgba(7, 6, 20, 0.14) 100%),
+    linear-gradient(180deg, rgba(7, 6, 20, 0.35) 0%, rgba(7, 6, 20, 0.06) 45%, rgba(7, 6, 20, 0.6) 100%);
+}
+
+@utility tile-overlay {
+  background-image: linear-gradient(180deg, rgba(15, 16, 36, 0.08) 0%, rgba(15, 16, 36, 0.72) 100%);
+}
+
+@utility marquee-mask {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+@theme {
+  --animate-chat-panel: panelIn 280ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-typing: typing 1.2s infinite ease-in-out;
+  --animate-launcher: launcherIn 520ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-flip-word: flipInFromTop 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-bounce-arrow: scrollBounce 1.8s ease-in-out infinite;
+  --animate-marquee: marqueeScroll 32s linear infinite;
+  --animate-menu: megaContentFade 220ms ease-out;
+
+  @keyframes launcherIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes panelIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes typing {
+    0%,
+    80%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.45;
+    }
+    40% {
+      transform: translateY(-3px);
+      opacity: 1;
+    }
+  }
+
+  @keyframes megaContentFade {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scrollBounce {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.55;
+    }
+    50% {
+      transform: translateY(8px);
+      opacity: 1;
+    }
+  }
+
+  @keyframes flipInFromTop {
+    0% {
+      opacity: 0;
+      transform: translateY(-0.4em) rotateX(-45deg);
+      filter: blur(4px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+      filter: blur(0px);
+    }
+  }
+
+  @keyframes marqueeScroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@utility project-outline {
+  &::before {
+    @apply pointer-events-none absolute inset-0 z-2 p-px opacity-0 transition-opacity duration-220;
+    content: '';
+    border-radius: inherit;
+    background-image: linear-gradient(135deg, #6d5bff 0%, #a855f7 42%, #ec4899 70%, #56b2ff 100%);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+  &:hover::before {
+    opacity: 0.75;
+  }
+}

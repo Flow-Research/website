@@ -6,9 +6,6 @@ description: "Workstream orchestrates tasks for humans and AI agents, coordinati
 openSourceUrl: "https://github.com/Flow-Research/workstream"
 ---
 
-## How a contribution moves through Workstream
+Useful work needs clear requirements and a way to check the result.
 
-1. A project defines a task and sets its acceptance rules.
-2. A contributor claims the task and submits the result.
-3. Workstream checks the submission against the agreed rules.
-4. Once accepted, the contribution record connects the contributor, the artifact and the verified outcome.
+Workstream is being developed to connect agreed tasks with submitted work, supporting evidence, assessment and contribution records.

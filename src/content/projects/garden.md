@@ -6,8 +6,6 @@ description: "Garden is the tool system where humans and AI agents work together
 openSourceUrl: "https://github.com/Flow-Research/garden"
 ---
 
-## Inside the workspace
+Good work depends on more than a conversation. It needs the right information, access to tools and a clear understanding of what should happen next.
 
-Garden puts chat, tasks, documents and approvals in one workspace. A team can review what an agent is doing, decide which tools it can use and inspect the result alongside the original task.
-
-To try Garden, read the setup instructions and the list of known gaps in its repository.
+Garden brings those parts into a shared workspace. We’re building it for researchers, engineers and project teams who need to carry context through the work, inspect what an agent is doing and stay involved in the decisions that matter.

@@ -1,59 +1,74 @@
 ---
-import styles from './ProjectsSection.module.css'
 import { getCollection } from 'astro:content'
 import ProjectVisual from './ProjectVisual.astro'
 import Photo from './Photo.astro'
 const projects = (await getCollection('projects')).sort((a, b) => a.data.index.localeCompare(b.data.index))
 ---
 
-<section class={styles.section} aria-labelledby="projects-heading" id="projects">
-  <div class={styles.inner}>
-    <div class={styles.header}>
-      <p class={styles.eyebrow}>Projects</p>
-      <div class={styles.headerRow}>
-        <h2 id="projects-heading" class={styles.heading}>
+<section
+  class="py-18 bg-white scroll-mt-[var(--header-height)] max-[769px]:py-12"
+  aria-labelledby="projects-heading"
+  id="projects"
+>
+  <div class="site-frame">
+    <div class="mb-10 max-[769px]:mb-8">
+      <p class="text-sm font-medium leading-5 text-secondary mb-4 tracking-[0.01em]">Projects</p>
+      <div class="grid grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-y-8 gap-x-12 items-end max-[1181px]:grid-cols-1 max-[1181px]:gap-4">
+        <h2
+          id="projects-heading"
+          class="font-display text-[clamp(32px,4.2vw,52px)] leading-[1.12] tracking-[-0.02em] font-medium text-ink max-w-[720px] text-balance"
+        >
           Projects are how we pressure-test the research
         </h2>
-        <p class={styles.lead}>
+        <p class="text-base leading-prose text-secondary max-w-[620px] justify-self-end max-[1181px]:justify-self-start max-[1181px]:max-w-[680px]">
           We build tools around the problems that surface in real work: keeping context,
-          <br class={styles.lineBreak} />
+          <br class="block max-[1181px]:hidden" />
           connecting the right information, reviewing results and recognising contribution.
-          <br class={styles.lineBreak} />
+          <br class="block max-[1181px]:hidden" />
           Garden and Workstream are at the centre of that effort.
         </p>
       </div>
     </div>
 
-    <div class={styles.grid}>
+    <div class="grid grid-cols-2 gap-6 items-stretch mb-24 max-[981px]:gap-5 max-[769px]:grid-cols-1">
       {projects.map(({ id, data: project }) => (
-        <article class={styles.card}>
+        <article
+          class:list={[
+            'project-outline relative flex flex-col min-w-0 bg-white border border-line-light rounded-2xl',
+            'overflow-hidden transition duration-220',
+            'hover:border-[#d2d6db] hover:shadow-card-hover hover:-translate-y-0.5 focus-within:outline-2',
+            'focus-within:outline-focus focus-within:outline-offset-[3px] motion-reduce:hover:translate-y-0',
+          ]}
+        >
           {['garden', 'workstream'].includes(id) && (
-            <div class={styles.media}>
+            <div class="relative w-full aspect-[4/3] p-[0.4rem] bg-panel border-b border-b-line-light overflow-hidden max-[769px]:aspect-[16/10]">
               <ProjectVisual id={id} />
             </div>
           )}
-          <div class={styles.body}>
-            <div class={styles.meta}>
-              <span class={styles.index}>{project.index}</span>
+          <div class="flex flex-col gap-3.5 pt-7 pb-8 px-7 flex-1 max-[981px]:pt-6 max-[981px]:pb-7 max-[981px]:px-6 max-[481px]:pt-5 max-[481px]:pb-6 max-[481px]:px-5 max-[481px]:gap-3">
+            <div class="flex items-center gap-2.5 min-h-5">
+              <span class="text-xs leading-none font-medium tracking-[0.08em] text-secondary tabular-nums">
+                {project.index}
+              </span>
               {project.label ? (
                 <>
-                  <span class={styles.metaDivider} aria-hidden="true" />
-                  <span class={styles.label}>{project.label}</span>
+                  <span class="w-4 h-px bg-[#c9ced3] shrink-0" aria-hidden="true" />
+                  <span class="text-xs leading-[1.4] font-medium tracking-[0.02em] text-secondary">
+                    {project.label}
+                  </span>
                 </>
               ) : null}
             </div>
-            <h3 class={styles.name}>{project.name}</h3>
-            <p class={styles.description}>{project.description}</p>
-            <div class={styles.cardActions}>
-              <a
-                class:list={[styles.cardActionButton, styles.cardActionPrimary]}
-                href={`/projects/${id}/`}
-                aria-label={`Explore ${project.name}`}
-              >
+            <h3 class="font-display text-[clamp(28px,3vw,36px)] leading-[1.15] tracking-[-0.02em] font-medium text-ink max-[481px]:text-[28px]">
+              {project.name}
+            </h3>
+            <p class="text-base leading-prose text-secondary max-w-none">{project.description}</p>
+            <div class="flex flex-wrap gap-2.5 mt-0.5">
+              <a class="primary-link" href={`/projects/${id}/`} aria-label={`Explore ${project.name}`}>
                 Explore
               </a>
               <a
-                class:list={[styles.cardActionButton, styles.cardActionSecondary]}
+                class="secondary-link"
                 href={project.openSourceUrl}
                 aria-label={`View open source for ${project.name}`}
               >
@@ -65,24 +80,60 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.index.l
       ))}
     </div>
 
-    <article class={styles.conferenceHero} data-reveal aria-labelledby="conference-title">
+    <article
+      class:list={[
+        'group/conference-hero relative w-[calc(100%_-_4rem)] mt-0 mx-auto aspect-[2.85/1]',
+        'min-h-[calc(480px_-_1rem)] max-h-[calc(620px_-_1rem)] rounded-[10px] overflow-hidden bg-[#0f1024]',
+        'shadow-[0_10px_28px_rgba(32,33,36,0.08)] isolate transition duration-500 ease-[ease]',
+        'motion-safe:data-pending:opacity-0 motion-safe:data-pending:transform-[translateY(12px)]',
+        'motion-safe:data-pending:transition-none',
+        'max-[1101px]:aspect-auto max-[1101px]:h-[calc(clamp(420px,48vw,560px)_-_1rem)]',
+        'max-[769px]:min-h-[calc(440px_-_1rem)] max-[769px]:max-h-none',
+      ]}
+      data-reveal
+      aria-labelledby="conference-title"
+    >
       <Photo
-        class={styles.conferenceHeroMedia}
+        class:list={[
+          'size-full absolute inset-0 z-0 object-cover bg-cover bg-center bg-[#17153a] transform-[scale(1.001)]',
+          'transition-transform duration-600',
+          'group-hover/conference-hero:transform-[scale(1.02)]',
+          'max-[769px]:bg-position-[62%_center]',
+          'motion-reduce:group-hover/conference-hero:transform-none',
+        ]}
         src="photo-1540575467063-178a50c2df87.jpg"
         alt=""
         sizes="100vw"
       />
-      <div class={styles.conferenceHeroOverlay} aria-hidden="true" />
-      <div class={styles.conferenceHeroContent}>
-        <h3 id="conference-title" class={styles.conferenceHeroTitle}>
+      <div
+        class="absolute inset-0 z-1 conference-overlay max-[769px]:conference-overlay-compact"
+        aria-hidden="true"
+      />
+      <div class="absolute z-2 top-12.5 left-12.5 max-w-[700px] max-[1101px]:top-10 max-[1101px]:left-10 max-[1101px]:max-w-[620px] max-[769px]:top-8.5 max-[769px]:inset-x-7 max-[769px]:max-w-[520px] max-[481px]:top-7 max-[481px]:inset-x-5.5">
+        <h3
+          id="conference-title"
+          class="font-display text-5xl leading-[1.05] tracking-[-0.035em] font-[350] text-white max-w-[700px] max-[769px]:text-[40px] max-[481px]:text-4xl"
+        >
           Advancing the future of AI through African innovation.
         </h3>
-        <a href="/events/" class={styles.conferenceHeroButton}>
+        <a
+          href="/events/"
+          class="primary-link mt-10.5 min-h-12 px-7 text-base leading-5 max-[769px]:mt-8 max-[481px]:mt-7"
+        >
           Explore events
         </a>
       </div>
-      <p class={styles.conferenceBrand} aria-label="Flow Research">
-        <span class={styles.conferenceBrandStrong}>Flow</span> Research
+      <p
+        class:list={[
+          'absolute z-2 right-12 bottom-10 text-white text-[28px] leading-none tracking-[-0.025em]',
+          'whitespace-nowrap [text-shadow:0_1px_12px_rgba(0,0,0,0.25)]',
+          'max-[1101px]:right-9 max-[1101px]:bottom-8 max-[1101px]:text-3xl max-[769px]:right-7',
+          'max-[769px]:bottom-7 max-[769px]:text-[26px] max-[481px]:right-5.5 max-[481px]:bottom-6',
+          'max-[481px]:text-[23px]',
+        ]}
+        aria-label="Flow Research"
+      >
+        <span class="font-bold">Flow</span> Research
       </p>
     </article>
   </div>

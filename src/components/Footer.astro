@@ -2,7 +2,6 @@
 import GithubLogo from '@phosphor-icons/core/regular/github-logo.svg'
 import XLogo from '@phosphor-icons/core/regular/x-logo.svg'
 import DiscordLogo from '@phosphor-icons/core/regular/discord-logo.svg'
-import styles from './Footer.module.css'
 import logo from '@/images/logo.svg?url'
 
 const footerGroups = [
@@ -51,22 +50,29 @@ const socials = [
 ]
 ---
 
-<footer class={styles.footer} aria-label="Site footer">
-  <div class={styles.inner}>
-    <div class={styles.main}>
-      <div class={styles.brandBlock}>
-        <a class={styles.brand} href="#page-content" aria-label="Flow Research home">
-          <img src={logo} alt="Flow Research" class={styles.brandLogo} />
+<footer
+  class="relative bg-night text-cream pt-18 border-t border-t-white/6 overflow-hidden max-[769px]:pt-14 max-[769px]:pb-6"
+  aria-label="Site footer"
+>
+  <div class="site-frame">
+    <div class="grid grid-cols-[minmax(260px,420px)_minmax(0,1fr)] gap-18 items-start pb-10 border-b border-b-white/12 max-[1181px]:grid-cols-1 max-[1181px]:gap-12 max-[769px]:gap-10 max-[769px]:pb-8">
+      <div class="max-w-[360px] max-[1181px]:max-w-[520px]">
+        <a class="inline-flex items-center mb-7" href="#page-content" aria-label="Flow Research home">
+          <img
+            src={logo}
+            alt="Flow Research"
+            class="block w-[176px] max-w-full h-auto filter-[brightness(0)_invert(1)] opacity-92 max-[769px]:w-[164px]"
+          />
         </a>
-        <p class={styles.tagline}>
+        <p class="mb-8 text-[15px] leading-[1.85] text-cream/68 max-w-[340px] max-[1181px]:max-w-[520px]">
           Advancing AI research and innovation to shape a more inclusive, responsible, and human-centred
           future.
         </p>
 
-        <div class={styles.socials} aria-label="Social media">
+        <div class="flex items-center gap-2.5 flex-wrap" aria-label="Social media">
           {socials.map(({ label, href, icon: Icon }) => (
             <a
-              class={styles.socialLink}
+              class="size-10 inline-flex items-center justify-center rounded-full border border-white/14 text-cream/82 bg-transparent transition ease-[ease] hover:text-white hover:border-focus/90 hover:bg-focus/10 hover:-translate-y-px"
               href={href}
               target="_blank"
               rel="noopener noreferrer"
@@ -78,15 +84,20 @@ const socials = [
         </div>
       </div>
 
-      <nav class={styles.nav} aria-label="Footer navigation">
+      <nav
+        class="grid grid-cols-4 gap-y-10 gap-x-12 min-w-0 max-[901px]:grid-cols-2 max-[901px]:gap-y-9 max-[901px]:gap-x-8 max-[481px]:gap-y-7 max-[481px]:gap-x-5 max-[381px]:grid-cols-1"
+        aria-label="Footer navigation"
+      >
         {footerGroups.map((group) => (
-          <div class={styles.navGroup}>
-            <h3 class={styles.navTitle}>{group.title}</h3>
-            <ul class={styles.navList}>
+          <div class="min-w-0">
+            <h3 class="font-body mb-5 text-[13px] leading-[1.4] font-medium tracking-[0.02em] text-cream">
+              {group.title}
+            </h3>
+            <ul class="flex flex-col gap-3.5">
               {group.links.map((link) => (
                 <li>
                   <a
-                    class={styles.navLink}
+                    class="inline-flex items-center gap-2 text-sm leading-[1.6] text-cream/66 transition ease-[ease] hover:text-[#83d5ff] max-[481px]:text-[13px]"
                     href={
                       link.href.startsWith('#') && Astro.url.pathname !== '/' ? '/' + link.href : link.href
                     }
@@ -101,12 +112,26 @@ const socials = [
       </nav>
     </div>
 
-    <div class={styles.bottom}>
-      <p class={styles.copyright}>© 2026 Flow Research. All rights reserved.</p>
+    <div class="flex items-center justify-between gap-6 pt-6 pb-10 flex-wrap max-[769px]:flex-col max-[769px]:items-start">
+      <p class="text-[13px] leading-[1.7] text-cream/68">© 2026 Flow Research. All rights reserved.</p>
     </div>
   </div>
 
-  <div class={styles.wordmarkWrap} aria-hidden="true">
-    <p class={styles.wordmark}>Flow Research</p>
+  <div
+    class="site-frame max-w-[1600px] pointer-events-none select-none overflow-hidden pt-6 mt-28 max-[769px]:pt-4"
+    aria-hidden="true"
+  >
+    <p
+      class:list={[
+        'font-display text-[clamp(100px,13.5vw,260px)] font-extrabold leading-[0.8] tracking-[-0.055em]',
+        'whitespace-nowrap text-center max-w-full transform-[translateY(18%)] footer-wordmark bg-clip-text',
+        '[-webkit-text-fill-color:transparent] text-transparent opacity-92',
+        'max-[769px]:text-[clamp(72px,15.5vw,180px)] max-[769px]:transform-[translateY(20%)]',
+        'max-[481px]:text-[clamp(56px,16vw,120px)] max-[481px]:tracking-[-0.04em]',
+        'max-[481px]:transform-[translateY(22%)]',
+      ]}
+    >
+      Flow Research
+    </p>
   </div>
 </footer>

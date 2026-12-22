@@ -1,7 +1,6 @@
 ---
 import Plus from '@phosphor-icons/core/regular/plus.svg'
 import Minus from '@phosphor-icons/core/regular/minus.svg'
-import styles from './ResearchIntroduction.module.css'
 
 const principles = [
   {
@@ -22,45 +21,68 @@ const principles = [
 ]
 ---
 
-<section class={styles.section} aria-labelledby="be-part-heading">
-  <div class={styles.inner}>
-    <div class={styles.topRow}>
-      <div class={styles.left}>
-        <h2 id="be-part-heading" class={styles.heading}>
+<section
+  class="bg-white border-y border-line py-28 max-[981px]:py-24 max-[769px]:py-21"
+  aria-labelledby="be-part-heading"
+>
+  <div class="site-frame max-w-[1200px] flex flex-col gap-10">
+    <div class="flex justify-between gap-12 items-start max-[981px]:flex-col max-[981px]:justify-start max-[981px]:gap-6">
+      <div class="flex flex-col items-start gap-6 flex-[0_1_460px] min-w-0">
+        <h2
+          id="be-part-heading"
+          class="font-display text-[32px] leading-[1.2] tracking-[-0.01em] font-medium text-ink max-w-[420px] max-[981px]:max-w-none"
+        >
           Creative Freedom built on Value Exchange
         </h2>
-        <a href="/resources/contribute/" class={styles.cta}>
+        <a href="/resources/contribute/" class="primary-link px-5 whitespace-normal">
           Work with us
         </a>
       </div>
 
-      <div class={styles.content}>
-        <p class={styles.text}>
+      <div class="max-w-[760px] flex flex-col gap-5 max-[981px]:max-w-none">
+        <p class="text-lg leading-prose text-copy max-w-[640px] max-[769px]:text-base">
           The internet expanded what people can do together. It gave us access to knowledge, markets,
           communities and work. It helped ideas travel farther, faster and with more force than ever before.
         </p>
-        <p class:list={[styles.text, styles.textBold]}>AI opens up new possibilities and progress.</p>
-        <p class={styles.text}>
+        <p class="text-lg leading-prose text-ink max-w-[640px] font-bold max-[769px]:text-base">
+          AI opens up new possibilities and progress.
+        </p>
+        <p class="text-lg leading-prose text-copy max-w-[640px] max-[769px]:text-base">
           We believe that progress should give people more control over their work, make their contributions
           visible and help them share fairly in the value they create.
         </p>
       </div>
     </div>
 
-    <div class={styles.accordion} aria-label="Principles">
+    <div class="w-full mt-4 border-t border-t-divider" aria-label="Principles">
       {principles.map((item, index) => (
-        <details class={styles.accordionItem} name="principles">
-          <summary class={styles.accordionTrigger}>
-            <span class={styles.accordionLabel}>
-              <span class={styles.accordionNumber}>{item.number}</span>
-              <span class={styles.accordionTitle}>{item.title}</span>
+        <details class="group/item border-b border-b-divider" name="principles">
+          <summary class="group/accordion-trigger w-full flex items-start justify-between gap-4 py-4.5 bg-transparent cursor-pointer text-left text-ink">
+            <span class="flex items-start gap-3.5 min-w-0">
+              <span class="shrink-0 text-xs leading-[1.6] font-medium text-secondary tracking-[0.04em] pt-[3px]">
+                {item.number}
+              </span>
+              <span class="group-hover/accordion-trigger:text-link text-xl leading-normal font-medium text-ink transition-colors">
+                {item.title}
+              </span>
             </span>
-            <span class={styles.accordionIcon} aria-hidden="true">
-              <Plus width={18} height={18} aria-hidden="true" />
-              <Minus width={18} height={18} aria-hidden="true" />
+            <span
+              class:list={[
+                'group-hover/accordion-trigger:border-[#c9d8f5] group-hover/accordion-trigger:text-link',
+                'group-hover/accordion-trigger:bg-[#f6f9fe]',
+                'size-7.5 shrink-0 inline-flex items-center justify-center rounded-full border border-line',
+                'text-secondary bg-white transition mt-px',
+              ]}
+              aria-hidden="true"
+            >
+              <Plus class="group-open/item:hidden" width={18} height={18} aria-hidden="true" />
+              <Minus class="hidden group-open/item:block" width={18} height={18} aria-hidden="true" />
             </span>
           </summary>
-          <p id={`ri-acc-${index}`} class={styles.accordionBody}>
+          <p
+            id={`ri-acc-${index}`}
+            class="pb-5 pl-7.5 pr-11.5 text-base leading-prose text-secondary max-w-[1040px] max-[769px]:pr-2 max-[769px]:pl-7"
+          >
             {item.body}
           </p>
         </details>

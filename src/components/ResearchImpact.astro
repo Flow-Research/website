@@ -2,63 +2,99 @@
 import Photo from '@/components/Photo.astro'
 import DiscordLogoFill from '@phosphor-icons/core/fill/discord-logo-fill.svg'
 import ArrowRightBold from '@phosphor-icons/core/bold/arrow-right-bold.svg'
-import shared from './SimpleCardsSection.module.css'
-import styles from './ResearchImpact.module.css'
 import { joinUsCards } from '@/data/joinUs'
 ---
 
-<section class={shared.section} aria-labelledby="impact-heading">
-  <div class={shared.inner}>
-    <div class={styles.layout}>
-      <div class={styles.copy}>
-        <p class={shared.eyebrow}>Join us</p>
-        <h2 id="impact-heading" class:list={[shared.title, styles.title]}>
+<section class="py-18 bg-white border-t border-t-line max-[769px]:py-12" aria-labelledby="impact-heading">
+  <div class="site-frame">
+    <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-16 items-start max-[1101px]:gap-10 max-[1101px]:grid-cols-2 max-[901px]:grid-cols-1">
+      <div class="max-w-[640px] max-[901px]:max-w-[760px]">
+        <p class="text-sm font-medium leading-5 text-secondary mb-4">Join us</p>
+        <h2
+          id="impact-heading"
+          class="font-display text-[clamp(32px,3.6vw,48px)] leading-[1.2] tracking-[-0.01em] font-medium text-ink mb-4"
+        >
           The lab is open to
           <br />
           conversation, scrutiny, and
           <br />
           serious collaboration.
         </h2>
-        <p class={shared.description}>
+        <p class="text-base leading-prose text-copy max-w-[680px]">
           If a question, project or idea here resonates, there is a place to begin. You might write code,
           investigate a problem, improve a design or help someone understand a difficult idea.
         </p>
       </div>
 
-      <div class={styles.bento} aria-label="Ways to get involved">
+      <div
+        class="grid grid-cols-2 auto-rows-[minmax(160px,auto)] gap-3 max-[601px]:grid-cols-1 max-[601px]:auto-rows-auto"
+        aria-label="Ways to get involved"
+      >
         {joinUsCards.map((item) => (
           <article
+            data-featured={item.featured || undefined}
             class:list={[
-              styles.tile,
-              item.featured && styles.tileFeatured,
-              item.wide && styles.tileWide,
-              item.tone === 'soft' && styles.tileSoft,
+              'group/tile border flex flex-col min-w-0 rounded-md transition hover:-translate-y-0.5 hover:border-line-hover hover:shadow-card max-[601px]:min-h-[180px]',
+              item.featured
+                ? 'relative col-span-full row-span-2 bg-subtle border-transparent p-8 overflow-hidden isolate min-h-[340px] justify-end max-[1101px]:p-6 max-[601px]:col-auto max-[601px]:row-auto'
+                : 'p-6 max-[1101px]:p-5',
+              item.wide && 'col-span-full max-[601px]:col-auto max-[601px]:row-auto',
+              item.tone === 'soft' && 'bg-subtle border-transparent',
+              item.wide && item.tone !== 'soft' && 'bg-soft border-transparent',
+              !item.featured && !item.wide && item.tone !== 'soft' && 'bg-white border-line-light',
             ]}
           >
             {item.cover && (
-              <div class={styles.tileCover}>
-                <Photo src={item.cover} alt={item.coverAlt || ''} class={styles.tileCoverImage} />
-                <span class={styles.tileCoverScrim} aria-hidden="true" />
+              <div class="absolute inset-0 -z-1">
+                <Photo
+                  src={item.cover}
+                  alt={item.coverAlt || ''}
+                  class="size-full object-cover block filter-[saturate(0.7)_contrast(1.03)] transition-transform duration-420 group-hover/tile:transform-[scale(1.04)]"
+                />
+                <span class="absolute inset-0 tile-overlay" aria-hidden="true" />
               </div>
             )}
 
-            <div class={styles.tileContent}>
+            <div class="relative z-1 flex flex-col flex-1">
               {item.number ? (
-                <span class={styles.tileNumber}>{item.number}</span>
+                <span class="group-data-featured/tile:text-white/85 text-[13px] font-medium tracking-[0.06em] text-secondary block mb-5 leading-normal">
+                  {item.number}
+                </span>
               ) : (
-                <span class={styles.tileEyebrow}>{item.eyebrow}</span>
+                <span class="text-[13px] font-medium tracking-[0.02em] uppercase text-secondary block mb-5 leading-normal">
+                  {item.eyebrow}
+                </span>
               )}
 
-              <h3 class={styles.tileTitle}>
+              <h3
+                class:list={[
+                  'group-data-featured/tile:text-white group-data-featured/tile:text-[clamp(26px,2.2vw,34px)]',
+                  'group-data-featured/tile:leading-[1.2] group-data-featured/tile:mb-4',
+                  'font-display text-[22px] leading-[1.3] tracking-[-0.01em] font-medium text-ink mb-3 flex items-center',
+                  'gap-2.5',
+                ]}
+              >
                 {item.icon === 'discord' && (
-                  <DiscordLogoFill width={28} height={28} class={styles.tileTitleIcon} aria-hidden="true" />
+                  <DiscordLogoFill
+                    width={28}
+                    height={28}
+                    class="text-[#5865f2] shrink-0"
+                    aria-hidden="true"
+                  />
                 )}
                 {item.title}
               </h3>
-              <p class={styles.tileDesc}>{item.description}</p>
+              <p class="group-data-featured/tile:text-white/90 text-sm leading-[1.7] text-copy max-w-[60ch]">
+                {item.description}
+              </p>
 
               <a
-                class={styles.tileAction}
+                class:list={[
+                  'group-data-featured/tile:text-white',
+                  'mt-auto pt-6 inline-flex items-center gap-2 text-sm font-medium text-ink cursor-pointer self-start',
+                  'transition-colors leading-normal [&_svg]:transition-transform',
+                  'group-hover/tile:text-link group-hover/tile:[&_svg]:translate-x-1',
+                ]}
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}

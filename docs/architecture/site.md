@@ -17,7 +17,10 @@ indexes. Search and chat run in the visitor's browser.
 3. [Layout](../../src/layouts/Layout.astro) wraps the page in a shared header,
    main region, footer, and chat panel. [Detail](../../src/layouts/Detail.astro)
    adds a section link, heading, description, and space for the body.
-   [Shared CSS variables](../../src/styles/variables.css) supply design tokens.
+   The [global stylesheet](../../src/styles/global.css) loads Tailwind CSS v4
+   through Vite. It keeps the site's reset in the base layer and uses
+   [theme variables](../../src/styles/variables.css) for shared design tokens.
+   The build scans Astro components, layouts, pages and browser scripts for utilities.
 4. [Photo](../../src/components/Photo.astro) resolves a filename against
    `src/images/photos/*.jpg`. Astro generates responsive AVIF images with
    WebP fallbacks. A missing filename stops the build with `Unknown local photo`.

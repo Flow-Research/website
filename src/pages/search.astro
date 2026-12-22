@@ -8,11 +8,12 @@ import Detail from '@/layouts/Detail.astro'
   section="Flow Research"
   noindex
 >
-  <form action="/search/" role="search">
-    <label for="query" class="visually-hidden">
+  <form class="my-7 flex gap-3" action="/search/" role="search">
+    <label for="query" class="sr-only">
       Search the site
     </label>
     <input
+      class="w-full flex-1 rounded-md border border-muted p-3"
       id="query"
       name="q"
       type="search"
@@ -20,10 +21,10 @@ import Detail from '@/layouts/Detail.astro'
       required
       maxlength="150"
     />
-    <button class="action">Search</button>
+    <button class="action m-0">Search</button>
   </form>
   <p role="status" data-status></p>
-  <div data-results></div>
+  <div class="[&_a]:mt-6 [&_a]:block [&_a]:font-semibold" data-results></div>
   <noscript>
     Search requires JavaScript. <a href="/#research-themes">Browse research areas</a>.
   </noscript>
@@ -57,25 +58,3 @@ import Detail from '@/layouts/Detail.astro'
       })
   }
 </script>
-<style>
-  form {
-    display: flex;
-    gap: 12px;
-    margin: 28px 0;
-  }
-  input {
-    flex: 1;
-    width: 100%;
-    border: 1px solid var(--color-text-muted);
-    border-radius: var(--radius-md);
-    padding: 12px;
-  }
-  button.action {
-    margin: 0;
-  }
-  [data-results] :global(a) {
-    display: block;
-    font-weight: 600;
-    margin-top: 24px;
-  }
-</style>

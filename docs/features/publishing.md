@@ -10,7 +10,7 @@ The routes below decide where visitors can read them.
 | Collection | Visitor destination | How the route is chosen |
 | --- | --- | --- |
 | Research | `/research/<area-id>/` | The [research route](../../src/pages/research/%5Bid%5D.astro) creates one page per area. The theme ID names a homepage anchor. |
-| Projects | `/projects/<id>/` | The [project route](../../src/pages/projects/%5Bid%5D.astro) renders Markdown and links to the repository. Garden and Workstream also have custom visuals. |
+| Projects | `/projects/<id>/` | The [project route](../../src/pages/projects/%5Bid%5D.astro) renders Markdown and links to the repository. Garden and Workstream use the Markdown body as their introduction. |
 | Resources | `/resources/<id>/` or a direct link | An explicit `href` sends the visitor to a site path or external URL and suppresses the local page. Otherwise the back link goes to `/#resources`. |
 | Stories | `/stories/<id>/`, an external link, or a preview | The body and `href` determine the outcome. |
 | People | `/people/` and `/people/<id>/` | Profiles show the role and biography. The directory also links to each project's GitHub contributors. |
@@ -22,6 +22,19 @@ all three directories even when their collections are empty. Events and
 publications show a message with research and community links. The
 [shared detail route](../../src/pages/%5Bcollection%5D/%5Bid%5D.astro)
 also handles resources.
+
+## Project pages
+
+Edit the introduction and repository URL in the [project entries](../../src/content/projects/).
+[ProjectPage](../../src/components/projects/ProjectPage.astro) shares the opening
+and contribution layout. [Garden](../../src/components/projects/Garden.astro)
+contains the audience steps, capabilities and connections.
+[Workstream](../../src/components/projects/Workstream.astro) contains illustrative
+records, recognition and availability. Both pages describe projects in development.
+
+The [project stylesheet](../../src/styles/projects.css) defines the project colors,
+fonts and shared Tailwind utilities for both pages.
+Other project entries use the standard detail layout.
 
 ## Stories
 

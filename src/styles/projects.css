@@ -1,0 +1,59 @@
+@import '@fontsource/roboto-mono/latin-400.css';
+
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('../fonts/cabinet-grotesk/CabinetGrotesk-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@theme {
+  --font-cabinet: 'Cabinet Grotesk', Inter, sans-serif;
+  --font-code: 'Roboto Mono', ui-monospace, monospace;
+  --color-brand: #1d9bd1;
+  --color-brand-100: #d2ebf6;
+  --color-brand-200: #8ecde8;
+  --color-brand-700: #13678b;
+  --color-brand-800: #0f4e69;
+  --color-brand-900: #0a3446;
+  --color-brand-1000: #061f2a;
+  --color-navigation-border: #e6e6e6;
+  --color-navigation-foreground: #1e1e1e;
+}
+
+.project-page {
+  --font-display: var(--font-body);
+}
+
+@utility project-container {
+  @apply mx-6 max-w-[1700px] md:mx-auto md:w-[85%];
+}
+
+@utility project-section {
+  @apply py-16 lg:py-[clamp(88px,7.1vw,142px)];
+}
+
+@utility project-title {
+  @apply font-cabinet text-[clamp(36px,2.8vw,56px)] font-medium leading-[1.1] tracking-[-0.04em];
+}
+
+@utility project-lead {
+  @apply text-[clamp(18px,1.3vw,26px)] leading-[1.35] tracking-[-0.04em] text-[#4b6069];
+}
+
+@utility project-action {
+  @apply inline-flex min-h-11 items-center justify-center rounded-full border text-center transition;
+}
+
+@utility project-primary {
+  @apply border-transparent text-white hover:brightness-95;
+  background: linear-gradient(#1477a2, var(--color-brand-700));
+}
+
+@utility project-secondary {
+  @apply border-white/40 bg-white/10 text-white hover:bg-white/20;
+}
+
+@utility project-card-title {
+  @apply text-[clamp(22px,1.6vw,32px)] font-semibold leading-[1.2] tracking-[-0.04em];
+}
